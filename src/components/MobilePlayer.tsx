@@ -57,6 +57,20 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
   const leaderboardUpdatedRef = useRef(false);
   const [leaderboard, setLeaderboard] = useState<{ name: string, score: number }[]>([]);
 
+  const svgWrapperRef = useRef<HTMLDivElement>(null);
+  const [svgScale, setSvgScale] = useState(1);
+
+  useEffect(() => {
+    if (!svgWrapperRef.current) return;
+    const observer = new ResizeObserver((entries) => {
+      for (let entry of entries) {
+        setSvgScale(entry.contentRect.width / 1696);
+      }
+    });
+    observer.observe(svgWrapperRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (gameState === "finished" && !leaderboardUpdatedRef.current) {
       leaderboardUpdatedRef.current = true;
@@ -555,7 +569,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
           <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#12100e] custom-scrollbar flex flex-col items-center justify-start p-2">
 
             {/* The container that holds the skateboard SVG */}
-            <div className="relative w-full max-w-[650px] mx-auto drop-shadow-2xl">
+            <div ref={svgWrapperRef} className="relative w-full max-w-[650px] mx-auto drop-shadow-2xl">
 
               {/* Skateboard Background Graphic */}
               <svg viewBox="0 0 1696 2528" className="w-full h-auto block pointer-events-auto">
@@ -662,10 +676,20 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
 
               </svg>
 
-              {/* Trick Options Sticker Layer - Positioned outside SVG for iOS Safari compatibility */}
-              <div className="absolute top-[65%] bottom-[2%] left-[4%] right-[4%] flex flex-col justify-start items-center p-2 overflow-visible z-50">
-                {marker.isCustomText ? (
-                  <div className="flex flex-col w-full space-y-8 pt-10 sm:pt-20">
+              {/* Trick Options Sticker Layer - Scaled absolute overlay for iOS Safari compatibility */}
+              <div style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '1696px',
+                height: '2528px',
+                transform: `scale(${svgScale})`,
+                transformOrigin: '0 0',
+                pointerEvents: 'none'
+              }} className="z-50">
+                <div className="absolute top-[1650px] left-[30px] w-[1636px] h-[850px] pointer-events-auto flex flex-col justify-start items-center p-2 overflow-visible">
+                  {marker.isCustomText ? (
+                    <div className="flex flex-col w-full space-y-8 pt-20">
                         <input
                           type="text"
                           value={textGuess}
@@ -751,8 +775,9 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                             </div>
                           );
                         })}
-                  </div>
-                )}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
