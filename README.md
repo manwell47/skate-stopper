@@ -109,10 +109,20 @@ Cualquier usuario puede colaborar para expandir la biblioteca:
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
+## 🛠️ Tecnologías Utilizadas / Built With
 
 - **React 18** + **TypeScript**
 - **Vite** (Build tool)
-- **TailwindCSS** + CSS Custom Design System (Skate Zine Tokens)
-- **Framer Motion** (Animaciones estilo tirada de periódico / revista)
-- **Lucide React** (Iconografía retro)
+- **TailwindCSS** + Custom Skate Zine Design System
+- **Lucide React** (Retro Iconography)
+
+---
+
+## 📜 License
+
+This project is released under a **Source-Available (All Rights Reserved)** license for the skate community. 
+
+- You are welcome to browse the code, learn, test locally, and share footage codes.
+- Unauthorized commercialization, re-skinning, or redistributing under another name is strictly prohibited.
+- For contributions, feature ideas, or collaboration, check the [LICENSE](LICENSE) file or reach out directly.
+
