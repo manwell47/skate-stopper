@@ -57,19 +57,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
   const leaderboardUpdatedRef = useRef(false);
   const [leaderboard, setLeaderboard] = useState<{ name: string, score: number }[]>([]);
 
-  const svgWrapperRef = useRef<HTMLDivElement>(null);
-  const [svgScale, setSvgScale] = useState(1);
 
-  useEffect(() => {
-    if (!svgWrapperRef.current) return;
-    const observer = new ResizeObserver((entries) => {
-      for (let entry of entries) {
-        setSvgScale(entry.contentRect.width / 1696);
-      }
-    });
-    observer.observe(svgWrapperRef.current);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (gameState === "finished" && !leaderboardUpdatedRef.current) {
@@ -569,7 +557,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
           <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#12100e] custom-scrollbar flex flex-col items-center justify-start p-2">
 
             {/* The container that holds the skateboard SVG */}
-            <div ref={svgWrapperRef} className="relative w-full max-w-[650px] mx-auto drop-shadow-2xl">
+            <div className="relative w-full max-w-[650px] mx-auto drop-shadow-2xl @container">
 
               {/* Skateboard Background Graphic */}
               <svg viewBox="0 0 1696 2528" className="w-full h-auto block pointer-events-auto">
@@ -676,108 +664,91 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
 
               </svg>
 
-              {/* Trick Options Sticker Layer - Scaled absolute overlay for iOS Safari compatibility */}
-              <div style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '1696px',
-                height: '2528px',
-                transform: `scale(${svgScale})`,
-                transformOrigin: '0 0',
-                pointerEvents: 'none'
-              }} className="z-50">
-                <div className="absolute top-[1650px] left-[30px] w-[1636px] h-[850px] pointer-events-auto flex flex-col justify-start items-center p-2 overflow-visible">
-                  {marker.isCustomText ? (
-                    <div className="flex flex-col w-full space-y-8 pt-20">
-                        <input
-                          type="text"
-                          value={textGuess}
-                          onChange={(e) => setTextGuess(e.target.value)}
-                          placeholder="Escribe el truco..."
-                          className="zine-input text-6xl sm:text-7xl font-marker text-center py-8 rotate-[-1deg] shadow-[15px_15px_40px_rgba(0,0,0,0.6)] w-full text-black bg-zinc-100 border-none"
-                        />
-                        <button
-                          disabled={!textGuess.trim()}
-                          onClick={() => handleGuess(textGuess)}
-                          className="w-full sticker-button bg-black p-4 torn-edge group disabled:opacity-50 rotate-[1deg] hover:rotate-0 transition-transform shadow-[15px_15px_40px_rgba(0,0,0,0.6)]"
-                        >
-                          <div className="bg-red-600 text-white font-rock text-6xl sm:text-7xl py-8 tracking-widest group-hover:bg-red-500 transition-colors uppercase text-center border-4 border-dashed border-white/50">
-                            COMPROBAR
-                          </div>
-                        </button>
+              {/* Trick Options Sticker Layer - Responsive CQW overlay for iOS Safari compatibility */}
+              <div className="absolute top-[65.27%] left-[1.77%] w-[96.46%] h-[33.62%] pointer-events-auto flex flex-col justify-start items-center p-[1.1cqw] overflow-visible z-50">
+                {marker.isCustomText ? (
+                  <div className="flex flex-col w-full space-y-[4.7cqw] pt-[4.7cqw]">
+                    <input
+                      type="text"
+                      value={textGuess}
+                      onChange={(e) => setTextGuess(e.target.value)}
+                      placeholder="Escribe el truco..."
+                      className="zine-input text-[4.1cqw] sm:text-[4.2cqw] font-marker text-center py-[1.8cqw] rotate-[-1deg] shadow-[0.9cqw_0.9cqw_2.3cqw_rgba(0,0,0,0.6)] w-full text-black bg-zinc-100 border-none"
+                    />
+                    <button
+                      disabled={!textGuess.trim()}
+                      onClick={() => handleGuess(textGuess)}
+                      className="w-full sticker-button bg-black p-[0.9cqw] torn-edge group disabled:opacity-50 rotate-[1deg] hover:rotate-0 transition-transform shadow-[0.9cqw_0.9cqw_2.3cqw_rgba(0,0,0,0.6)]"
+                    >
+                      <div className="bg-red-600 text-white font-rock text-[4.1cqw] sm:text-[4.2cqw] py-[1.8cqw] tracking-widest group-hover:bg-red-500 transition-colors uppercase text-center border-[0.2cqw] border-dashed border-white/50">
+                        COMPROBAR
                       </div>
-                    ) : (
-                      <div className="grid grid-cols-2 gap-x-8 gap-y-6 w-full px-4 overflow-visible">
-                        {shuffledOptions.map((opt, i) => {
-                          // 4 clean 2x2 rectangular vinyl sticker designs with generous breathing room under axle while covering the Gemini logo on the bottom-right wood:
-                          // Lower row (i >= 2) shifted up by half thickness to sit cleanly on deck tail without cutting off:
-                          const rowShiftClass = i < 2 ? "mt-[20px]" : "mt-[105px]";
+                    </button>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-x-[1.8cqw] gap-y-[1.4cqw] w-full px-[0.9cqw] overflow-visible">
+                    {shuffledOptions.map((opt, i) => {
+                      const rowShiftClass = i < 2 ? "mt-[1.1cqw]" : "mt-[6.1cqw]";
 
-                          const stickerConfigs = [
-                            // Sticker 0 (Top-Left): Classic "HELLO MY NAME IS" Slap Tag
-                            {
-                              outer: "bg-white text-black border-[6px] border-zinc-900 shadow-[14px_14px_30px_rgba(0,0,0,0.85)] rounded-md rotate-[-2deg] hover:rotate-[1deg] p-4 w-full flex flex-col items-center justify-between min-h-[225px] relative overflow-hidden",
-                              header: <div className="w-full bg-red-600 text-white font-sans text-xs sm:text-sm font-black uppercase tracking-widest py-1 px-2 rounded-t text-center shadow-inner">HELLO MY NAME IS</div>,
-                              footer: null,
-                              inner: "font-marker text-[52px] sm:text-[60px] md:text-[68px] text-zinc-950 text-center leading-[1.12] tracking-wide break-words w-full my-auto"
-                            },
-                            // Sticker 1 (Top-Right): Yellow Hazard Vinyl Sticker with Warning Strip
-                            {
-                              outer: "bg-yellow-400 text-black border-[6px] border-black shadow-[14px_14px_30px_rgba(0,0,0,0.85)] rounded-xl rotate-[2deg] hover:rotate-[-1deg] p-4 w-full flex flex-col items-center justify-between min-h-[225px] relative overflow-hidden",
-                              header: <div className="w-full bg-black text-yellow-400 font-sans text-[11px] sm:text-xs font-black uppercase tracking-widest py-1 px-2 text-center border-b-2 border-yellow-400 flex justify-between items-center"><span className="text-red-500">⚠</span><span>SKATE HAZARD</span><span className="text-red-500">⚠</span></div>,
-                              footer: null,
-                              inner: "font-graffiti text-[54px] sm:text-[62px] md:text-[70px] text-black text-center leading-[1.12] tracking-tight break-words w-full my-auto"
-                            },
-                            // Sticker 2 (Bottom-Left): Red Thrasher Box Sticker with Zine Stamp
-                            {
-                              outer: "bg-red-600 text-white border-[6px] border-white shadow-[14px_14px_30px_rgba(0,0,0,0.85)] torn-edge rotate-[-3deg] hover:rotate-[2deg] p-4 w-full flex flex-col items-center justify-between min-h-[225px] relative overflow-hidden",
-                              header: <div className="w-full text-white/90 font-sans text-[11px] sm:text-xs font-black uppercase tracking-widest text-center border-b border-dashed border-white/40 pb-1">★ SKATE OR DIE ★</div>,
-                              footer: null,
-                              inner: "font-rock text-[44px] sm:text-[50px] md:text-[56px] text-white text-center leading-[1.12] tracking-normal break-words w-full my-auto"
-                            },
-                            // Sticker 3 (Bottom-Right): Vintage Black Vinyl Tag with Barcode (Stealthily covers Gemini logo)
-                            {
-                              outer: "bg-zinc-950 text-white border-[6px] border-zinc-300 shadow-[14px_14px_30px_rgba(0,0,0,0.85)] rounded-lg rotate-[2deg] hover:rotate-[-2deg] p-4 w-full flex flex-col items-center justify-between min-h-[225px] relative overflow-hidden",
-                              header: null,
-                              footer: <div className="w-full text-yellow-400/80 font-mono text-[11px] sm:text-xs font-bold tracking-[0.3em] text-center border-t border-zinc-800 pt-1">|||||| |||| | |||||| ||</div>,
-                              inner: "font-marker text-[52px] sm:text-[60px] md:text-[68px] text-yellow-300 text-center leading-[1.12] tracking-wide break-words w-full my-auto"
-                            }
-                          ];
+                      const stickerConfigs = [
+                        {
+                          outer: "bg-white text-black border-[0.35cqw] border-zinc-900 shadow-[0.8cqw_0.8cqw_1.7cqw_rgba(0,0,0,0.85)] rounded-md rotate-[-2deg] hover:rotate-[1deg] p-[0.9cqw] w-full flex flex-col items-center justify-between min-h-[13.2cqw] relative overflow-hidden",
+                          header: <div className="w-full bg-red-600 text-white font-sans text-[0.7cqw] sm:text-[0.8cqw] font-black uppercase tracking-widest py-[0.1cqw] px-[0.2cqw] rounded-t text-center shadow-inner">HELLO MY NAME IS</div>,
+                          footer: null,
+                          inner: "font-marker text-[3cqw] sm:text-[3.5cqw] md:text-[4cqw] text-zinc-950 text-center leading-[1.12] tracking-wide break-words w-full my-auto"
+                        },
+                        {
+                          outer: "bg-yellow-400 text-black border-[0.35cqw] border-black shadow-[0.8cqw_0.8cqw_1.7cqw_rgba(0,0,0,0.85)] rounded-xl rotate-[2deg] hover:rotate-[-1deg] p-[0.9cqw] w-full flex flex-col items-center justify-between min-h-[13.2cqw] relative overflow-hidden",
+                          header: <div className="w-full bg-black text-yellow-400 font-sans text-[0.6cqw] sm:text-[0.7cqw] font-black uppercase tracking-widest py-[0.1cqw] px-[0.2cqw] text-center border-b-[0.1cqw] border-yellow-400 flex justify-between items-center"><span className="text-red-500">⚠</span><span>SKATE HAZARD</span><span className="text-red-500">⚠</span></div>,
+                          footer: null,
+                          inner: "font-graffiti text-[3.1cqw] sm:text-[3.6cqw] md:text-[4.1cqw] text-black text-center leading-[1.12] tracking-tight break-words w-full my-auto"
+                        },
+                        {
+                          outer: "bg-red-600 text-white border-[0.35cqw] border-white shadow-[0.8cqw_0.8cqw_1.7cqw_rgba(0,0,0,0.85)] torn-edge rotate-[-3deg] hover:rotate-[2deg] p-[0.9cqw] w-full flex flex-col items-center justify-between min-h-[13.2cqw] relative overflow-hidden",
+                          header: <div className="w-full text-white/90 font-sans text-[0.6cqw] sm:text-[0.7cqw] font-black uppercase tracking-widest text-center border-b border-dashed border-white/40 pb-[0.1cqw]">★ SKATE OR DIE ★</div>,
+                          footer: null,
+                          inner: "font-rock text-[2.5cqw] sm:text-[3cqw] md:text-[3.5cqw] text-white text-center leading-[1.12] tracking-normal break-words w-full my-auto"
+                        },
+                        {
+                          outer: "bg-zinc-950 text-white border-[0.35cqw] border-zinc-300 shadow-[0.8cqw_0.8cqw_1.7cqw_rgba(0,0,0,0.85)] rounded-lg rotate-[2deg] hover:rotate-[-2deg] p-[0.9cqw] w-full flex flex-col items-center justify-between min-h-[13.2cqw] relative overflow-hidden",
+                          header: null,
+                          footer: <div className="w-full text-yellow-400/80 font-mono text-[0.6cqw] sm:text-[0.7cqw] font-bold tracking-[0.3em] text-center border-t border-zinc-800 pt-[0.1cqw]">|||||| |||| | |||||| ||</div>,
+                          inner: "font-marker text-[3cqw] sm:text-[3.5cqw] md:text-[4cqw] text-yellow-300 text-center leading-[1.12] tracking-wide break-words w-full my-auto"
+                        }
+                      ];
 
-                          const cfg = stickerConfigs[i % stickerConfigs.length];
+                      const cfg = stickerConfigs[i % stickerConfigs.length];
 
-                          return (
-                            <div key={i} className={`w-full overflow-visible ${rowShiftClass}`}>
-                              <button
-                                disabled={!!selectedOption && currentPlayerGuessingIndex >= players.length - 1}
-                                onClick={() => handleGuess(opt)}
-                                className={`
-                                  group transition-transform cursor-pointer block text-center
-                                  ${cfg.outer}
-                                  ${selectedOption && opt === marker.correctTrick ? 'ring-[12px] ring-green-500 scale-105 !z-30' : ''}
-                                  ${selectedOption && opt === currentTrickGuesses[currentPlayerGuessingIndex] && opt !== marker.correctTrick ? 'ring-[12px] ring-red-500 opacity-60' : ''}
-                                  ${!!selectedOption ? 'opacity-90' : ''}
-                                `}
-                              >
-                                {cfg.header}
-                                <div className={`
-                                  flex items-center justify-center text-center uppercase transition-colors
-                                  ${cfg.inner}
-                                  ${!selectedOption ? 'group-hover:brightness-110' : ''}
-                                  ${selectedOption && opt === marker.correctTrick ? '!text-green-400' : ''}
-                                  ${selectedOption && opt === currentTrickGuesses[currentPlayerGuessingIndex] && opt !== marker.correctTrick ? '!text-red-300' : ''}
-                                `}>
-                                  {opt}
-                                </div>
-                                {cfg.footer}
-                              </button>
+                      return (
+                        <div key={i} className={`w-full overflow-visible ${rowShiftClass}`}>
+                          <button
+                            disabled={!!selectedOption && currentPlayerGuessingIndex >= players.length - 1}
+                            onClick={() => handleGuess(opt)}
+                            className={`
+                              group transition-transform cursor-pointer block text-center
+                              ${cfg.outer}
+                              ${selectedOption && opt === marker.correctTrick ? 'ring-[0.7cqw] ring-green-500 scale-105 !z-30' : ''}
+                              ${selectedOption && opt === currentTrickGuesses[currentPlayerGuessingIndex] && opt !== marker.correctTrick ? 'ring-[0.7cqw] ring-red-500 opacity-60' : ''}
+                              ${!!selectedOption ? 'opacity-90' : ''}
+                            `}
+                          >
+                            {cfg.header}
+                            <div className={`
+                              flex items-center justify-center text-center uppercase transition-colors
+                              ${cfg.inner}
+                              ${!selectedOption ? 'group-hover:brightness-110' : ''}
+                              ${selectedOption && opt === marker.correctTrick ? '!text-green-400' : ''}
+                              ${selectedOption && opt === currentTrickGuesses[currentPlayerGuessingIndex] && opt !== marker.correctTrick ? '!text-red-300' : ''}
+                            `}>
+                              {opt}
                             </div>
-                          );
-                        })}
-                    </div>
-                  )}
-                </div>
+                            {cfg.footer}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           </div>
