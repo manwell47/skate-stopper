@@ -451,7 +451,7 @@ export default function App() {
 
   return (
     <div 
-      className="w-full h-[100dvh] bg-black flex justify-center items-start overflow-hidden font-sans selection:bg-orange-500 selection:text-black relative"
+      className="w-full h-[100dvh] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] box-border bg-black flex justify-center items-start overflow-hidden font-sans selection:bg-orange-500 selection:text-black relative"
       onClick={handleGlobalClick}
     >
       <div className="absolute top-4 left-4 z-0 hidden lg:flex flex-col items-start select-none pointer-events-none opacity-40">

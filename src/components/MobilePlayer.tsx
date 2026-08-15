@@ -609,7 +609,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                 {/* x0.5 Speed - LEFT SIDE (Left wheel + Left Hanger Inscription up to x=730) */}
                 <rect
                   x="220" y="1140" width="510" height="210"
-                  fill={loopSpeed === 0.5 ? "rgba(255,255,255,0.25)" : "transparent"}
+                  fill={loopSpeed === 0.5 ? "rgba(255,255,255,0.25)" : "rgba(255,255,255,0.01)"}
                   stroke="transparent" strokeWidth="0"
                   rx="15" ry="15"
                   className="cursor-pointer transition-colors hover:fill-white/10"
@@ -636,7 +636,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                 {/* x0.25 Speed - RIGHT SIDE (Right Hanger Inscription from x=966 + Right Wheel) */}
                 <rect
                   x="966" y="1140" width="510" height="210"
-                  fill={loopSpeed === 0.25 ? "rgba(255,255,255,0.25)" : "transparent"}
+                  fill={loopSpeed === 0.25 ? "rgba(255,255,255,0.25)" : "rgba(255,255,255,0.01)"}
                   stroke="transparent" strokeWidth="0"
                   rx="15" ry="15"
                   className="cursor-pointer transition-colors hover:fill-white/10"
@@ -660,11 +660,12 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                   <title>Replay x0.25</title>
                 </rect>
 
-                {/* Trick Options Sticker Layer - Positioned at SVG y=1650 to leave generous air (330 SVG units) under the axle while covering the Gemini logo */}
-                <foreignObject x="30" y="1650" width="1636" height="850" style={{ overflow: 'visible' }}>
-                  <div xmlns="http://www.w3.org/1999/xhtml" className="w-full h-full flex flex-col justify-start items-center p-2 overflow-visible">
-                    {marker.isCustomText ? (
-                      <div className="flex flex-col w-full space-y-8 pt-20">
+              </svg>
+
+              {/* Trick Options Sticker Layer - Positioned outside SVG for iOS Safari compatibility */}
+              <div className="absolute top-[65%] bottom-[2%] left-[4%] right-[4%] flex flex-col justify-start items-center p-2 overflow-visible z-50">
+                {marker.isCustomText ? (
+                  <div className="flex flex-col w-full space-y-8 pt-10 sm:pt-20">
                         <input
                           type="text"
                           value={textGuess}
@@ -750,11 +751,9 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                             </div>
                           );
                         })}
-                      </div>
-                    )}
                   </div>
-                </foreignObject>
-              </svg>
+                )}
+              </div>
             </div>
           </div>
         ) : gameState === "feedback_paused" ? (
