@@ -13,6 +13,15 @@
 
 ---
 
+<div align="center">
+
+**Languages / Idiomas**:  
+[🇪🇸 Español](README.md) • [🇬🇧 English](docs/README_EN.md) • [🇵🇹 Português](docs/README_PT.md) • [🇫🇷 Français](docs/README_FR.md) • [🇩🇪 Deutsch](docs/README_DE.md) • [🇫🇮 Suomi](docs/README_FI.md) • [🟢 Euskara](docs/README_EU.md) • [🇨🇳 中文](docs/README_ZH.md) • [🇰🇷 한국어](docs/README_KO.md) • [🇯🇵 日本語](docs/README_JA.md) • [🇮🇳 हिन्दी](docs/README_HI.md) • [🇮🇹 Italiano](docs/README_IT.md)
+
+</div>
+
+---
+
 ## 🌐 ¿Cómo Jugar en Cualquier Navegador? (Cero Instalación)
 
 Cualquier usuario o tester puede jugar al instante sin instalar nada ni requerir cuentas:
