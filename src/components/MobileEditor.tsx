@@ -536,24 +536,18 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
   };
 
   const handleBack = () => {
-    if (step === "overview") {
-      if (data.markers.length > 0) {
-        if (window.confirm("Save this clip to your Footy Stash before exiting?")) {
-          onFinish(data);
-          return;
-        }
-      }
-      onBack(data);
-    } else if (step === "clip_bounds" && data.markers.length > 0) {
-      setStep("overview");
-    } else if (step === "trick_time" || step === "trick_labels" || step === "done") {
+    if (step === "trick_labels") {
+      setStep("trick_time");
+    } else if (step === "trick_time") {
       if (data.markers.length > 0) {
         setStep("overview");
       } else {
-        if (step === "trick_labels") setStep("trick_time");
-        else if (step === "trick_time") setStep("clip_bounds");
-        else onBack(data);
+        setStep("clip_bounds");
       }
+    } else if (step === "clip_bounds") {
+      onBack(data);
+    } else if (step === "overview" || step === "done") {
+      onBack(data);
     } else {
       onBack(data);
     }
