@@ -521,7 +521,8 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
       modestbranding: 1,
       rel: 0,
       playsinline: 1,
-      origin: window.location.origin,
+      enablejsapi: 1,
+      origin: typeof window !== 'undefined' && window.location.origin && window.location.origin !== 'null' ? window.location.origin : undefined,
     },
   };
 

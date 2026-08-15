@@ -9,7 +9,7 @@ import MobileHome from "./components/MobileHome";
 import MobileRanking from "./components/MobileRanking";
 import MobileStash from "./components/MobileStash";
 import MobileLogin from "./components/MobileLogin";
-import { LineData, Player, GameState, Challenge } from "./types";
+import { LineData } from "./types";
 
 const baseUrl = import.meta.env.BASE_URL;
 
@@ -321,6 +321,9 @@ export default function App() {
         audioRef.current.volume = 0.1;
         audioRef.current.play().catch(() => {});
       }
+      if (tictacRef.current && tictacRef.current.paused) {
+        tictacRef.current.load();
+      }
     };
 
     window.addEventListener("pointerdown", unlockAudio, { once: true });
@@ -355,12 +358,16 @@ export default function App() {
     const target = e.target as HTMLElement;
     const btn = target.closest('button');
     if (btn && !btn.classList.contains('no-skid')) {
-      const audio = new Audio(`${baseUrl}skid.wav`);
-      audio.volume = 0.35;
-      audio.preservesPitch = false;
-      // Provide a random pitch between 0.8x and 1.2x
-      audio.playbackRate = 0.8 + Math.random() * 0.4;
-      audio.play().catch(() => {});
+      try {
+        const audio = new Audio(`${baseUrl}skid.wav`);
+        audio.volume = 0.35;
+        if ('preservesPitch' in audio) (audio as any).preservesPitch = false;
+        if ('webkitPreservesPitch' in audio) (audio as any).webkitPreservesPitch = false;
+        audio.playbackRate = 0.8 + Math.random() * 0.4;
+        audio.play().catch(() => {});
+      } catch (err) {
+        // Safe catch for WebKit audio policy
+      }
     }
   };
 
@@ -368,8 +375,12 @@ export default function App() {
     try {
       const dataStr = JSON.stringify(lines);
       const compressed = LZString.compressToBase64(dataStr);
-      await navigator.clipboard.writeText(compressed);
-      alert("Tape Stash copied to clipboard. Paste it to share it!");
+      if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(compressed);
+        alert("Tape Stash copied to clipboard. Paste it to share it!");
+      } else {
+        throw new Error("Clipboard API unavailable");
+      }
     } catch (e) {
       const dataStr = JSON.stringify(lines);
       const compressed = LZString.compressToBase64(dataStr);

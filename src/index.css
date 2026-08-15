@@ -17,6 +17,17 @@
   --color-vx-green: #00ff00;
   --color-skate-slate: #0a0a0a;
 }
+
+/* iOS WebKit Viewport & Safe Area Adjustments */
+html, body {
+  min-height: 100%;
+  min-height: -webkit-fill-available;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
 /* CRT and VHS Filters */
 .vhs-overlay {
   background: 

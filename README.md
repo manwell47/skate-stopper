@@ -21,8 +21,14 @@ Cualquier usuario o tester puede jugar al instante sin instalar nada ni requerir
 
 ### 📱 Instalar como App Móvil (PWA):
 Puedes instalar **Skate Stopper** como una aplicación nativa a pantalla completa en tu teléfono:
-- **iPhone (Safari)**: Toca el botón **Compartir** (icono de la caja con flecha) y selecciona **"Añadir a la pantalla de inicio"**.
-- **Android (Chrome / Brave)**: Toca los **3 puntos** del navegador y selecciona **"Instalar aplicación"** o **"Añadir a pantalla de inicio"**.
+- **iPhone (Safari / Brave)**: Toca el botón **Compartir** (icono de la caja con flecha) y selecciona **"Añadir a la pantalla de inicio"**.
+- **Android (Brave / Chrome)**: Toca los **3 puntos** del navegador y selecciona **"Instalar aplicación"** o **"Añadir a pantalla de inicio"**.
+
+### 💡 Recomendación para la mejor experiencia (Sin Anuncios):
+Dado que el juego utiliza vídeos incrustados de YouTube, los anuncios publicitarios pueden interrumpir la fluidez de las rondas o pausar el truco a destiempo.
+
+- **Navegador Recomendado**: **[Brave Browser](https://brave.com/)** (disponible para Android, iOS, Windows y Mac). Bloquea los anuncios de YouTube de forma nativa sin necesidad de extensiones.
+- **PWA sin interrupciones**: Si abres el enlace en Brave y lo añades a la pantalla de inicio, disfrutarás de la aplicación nativa a pantalla completa sin ningún tipo de publicidad.
 
 ---
 

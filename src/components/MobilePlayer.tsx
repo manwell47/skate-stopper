@@ -314,6 +314,13 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
     }
   };
 
+  const handleStartGame = () => {
+    if (playerRef.current) {
+      playerRef.current.playVideo();
+    }
+    setGameState("playing_to_pause");
+  };
+
   const opts: YouTubeProps['opts'] = {
     height: '100%',
     width: '100%',
@@ -324,7 +331,8 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
       rel: 0,
       disablekb: 1,
       playsinline: 1,
-      origin: window.location.origin,
+      enablejsapi: 1,
+      origin: typeof window !== 'undefined' && window.location.origin && window.location.origin !== 'null' ? window.location.origin : undefined,
     },
   };
 
@@ -470,6 +478,19 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
               iframeClassName="w-full h-full pointer-events-none"
             />
             {gameState === 'guessing' && loopSpeed > 0 && <div className="absolute inset-0 crt-static z-20" />}
+            {gameState === 'ready' && (
+              <button
+                type="button"
+                onClick={handleStartGame}
+                className="absolute inset-0 z-50 bg-black/40 flex items-center justify-center cursor-pointer group active:scale-98 transition-transform"
+                title="Tap to play video"
+              >
+                <div className="bg-red-600/90 text-white px-6 py-3 border-2 border-white shadow-[4px_4px_0_0_#000] group-hover:scale-105 transition-transform flex items-center gap-3">
+                  <Play className="w-8 h-8 fill-white animate-pulse" />
+                  <span className="font-display text-2xl tracking-widest uppercase">ROLL TAPE</span>
+                </div>
+              </button>
+            )}
           </div>
 
           {/* Status REC / PAUSE Badge */}
@@ -508,10 +529,17 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
         )}
 
         {gameState === "ready" ? (
-          <div className="flex-1 flex flex-col items-center justify-center relative">
-            <p className="text-3xl font-display text-white text-center tracking-widest animate-pulse">
-              PRESS <Play className="inline w-8 h-8 mx-1 fill-white" /> TO ROLL
-            </p>
+          <div className="flex-1 flex flex-col items-center justify-center relative p-4">
+            <button
+              type="button"
+              onClick={handleStartGame}
+              className="sticker-button px-6 py-5 bg-white torn-edge active:scale-95 transition-transform group cursor-pointer"
+            >
+              <div className="bg-red-600 text-white font-display text-3xl sm:text-4xl px-6 py-3 flex items-center justify-center gap-3 group-hover:bg-red-700 transition-colors">
+                <Play className="w-8 h-8 fill-white" />
+                PRESS TO ROLL
+              </div>
+            </button>
           </div>
         ) : gameState === "guessing" ? (
           <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#12100e] custom-scrollbar flex flex-col items-center justify-start p-2">
