@@ -398,7 +398,7 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
     setFalse3(optionsArray[2] || "");
   };
 
-  const saveTrick = () => {
+  const saveTrick = (finishDirectly: boolean = false) => {
     const correctTrick = customTrick.trim() || buildTrick(stance, direction, rotation, trickType, pressure, flip, lateFlip, grind, grind2, manual, manual2, grab, stall, wall, flipIn, stanceMid, dirMid, rotMid, flipMid, stanceOut, dirOut, rotOut, flipOut, ending);
 
     const providedFalseTricks = [false1, false2, false3].map(t => t.trim()).filter(Boolean);
@@ -490,6 +490,10 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
       updatedMarkers[currentTrickIndex] = newMarker;
       const updatedData = { ...data, markers: updatedMarkers };
       setData(updatedData);
+      if (finishDirectly || (data.trickCount === 1 && updatedMarkers.length >= 1)) {
+        onFinish(updatedData);
+        return;
+      }
       setStep("overview");
       return;
     }
@@ -498,6 +502,11 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
     const updatedData = { ...data, markers: updatedMarkers };
     setData(updatedData);
     
+    if (finishDirectly || updatedMarkers.length >= data.trickCount) {
+      onFinish(updatedData);
+      return;
+    }
+
     if (currentTrickIndex + 1 < data.trickCount) {
       const nextIndex = currentTrickIndex + 1;
       setCurrentTrickIndex(nextIndex);
@@ -528,6 +537,12 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
 
   const handleBack = () => {
     if (step === "overview") {
+      if (data.markers.length > 0) {
+        if (window.confirm("Save this clip to your Footy Stash before exiting?")) {
+          onFinish(data);
+          return;
+        }
+      }
       onBack(data);
     } else if (step === "clip_bounds" && data.markers.length > 0) {
       setStep("overview");
@@ -547,21 +562,33 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-black font-sans relative">
       {/* Header */}
-      <div className="p-4 border-b-2 border-white bg-black z-10 flex items-center justify-between shrink-0  z-10">
-        <button onClick={handleBack} className="text-white hover:text-red-600 transition-colors p-4 -ml-4 -my-4">
-          <ChevronLeft className="w-8 h-8" strokeWidth={3} />
+      <div className="p-3 border-b-2 border-white bg-black z-10 flex items-center justify-between shrink-0">
+        <button 
+          onClick={handleBack} 
+          className="p-2 bg-black/90 border-2 border-white text-white hover:bg-white hover:text-black transition-transform active:scale-95 shadow-[3px_3px_0px_#000] flex items-center justify-center cursor-pointer"
+          title="Go back"
+        >
+          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={3} />
         </button>
-        <div className="text-center ">
-          <h2 className="text-xl font-display text-white drop-">{data.title}</h2>
-          <p className="text-sm text-white bg-red-600 px-1 uppercase tracking-widest font-sans font-bold">
-            Step {step === "clip_bounds" ? "1" : step === "done" ? "4" : step === "trick_time" ? "2" : "3"}
+        <div className="text-center">
+          <h2 className="text-xl font-display text-white">{data.title}</h2>
+          <p className="text-sm text-white bg-red-600 px-1 uppercase tracking-widest font-sans font-bold inline-block mt-0.5">
+            {step === "clip_bounds" 
+              ? "Step 1: Clip Bounds" 
+              : step === "trick_time" 
+                ? `Step 2: Trick ${currentTrickIndex + 1} Timing` 
+                : step === "trick_labels" 
+                  ? `Step 3: Trick ${currentTrickIndex + 1} Options` 
+                  : step === "overview"
+                    ? "Tape Overview"
+                    : "Step 4: Review Tape"}
           </p>
         </div>
         <div className="w-8" />
       </div>
 
       {/* Video Player */}
-      <div className="relative aspect-video w-full bg-black shrink-0 border-b-4 border-black  z-0">
+      <div className="relative aspect-video w-full bg-black shrink-0 border-b-4 border-black z-0">
         <YouTube
           videoId={data.videoId}
           opts={opts}
@@ -570,7 +597,7 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
           className="w-full h-full"
           iframeClassName="w-full h-full"
         />
-        <div className="absolute top-2 right-2 bg-black px-2 py-1 text-sm font-display text-red-600 border-2 border-orange-500 rounded-none ">
+        <div className="absolute top-2 right-2 bg-black px-2 py-1 text-sm font-display text-red-600 border-2 border-orange-500 rounded-none">
           {currentTime.toFixed(2)}s
         </div>
       </div>
@@ -578,14 +605,14 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
       {/* Main Content Area */}
       <div className="flex-1 overflow-y-auto p-2 px-4 flex flex-col">
         {step === "overview" && (
-          <div className="space-y-4 flex-1 flex flex-col pt-2">
+          <div className="space-y-4 flex-1 flex flex-col pt-2 pb-4">
             <button
               onClick={() => setStep("clip_bounds")}
               className="w-full bg-red-600 text-black p-3 font-display text-2xl border-2 border-white hover:scale-[1.02] transition-transform uppercase"
             >
               Clip Bounds
             </button>
-            <div className="grid grid-cols-2 gap-3 mt-4">
+            <div className="grid grid-cols-2 gap-3 mt-2">
               {Array.from({ length: data.trickCount }).map((_, i) => {
                 const marker = data.markers[i];
                 return (
@@ -610,20 +637,22 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
                   >
                     <span className="font-display text-2xl text-red-600">TRICK {i + 1}</span>
                     <span className="text-[10px] uppercase font-sans font-bold text-zinc-400 mt-1">
-                      {marker ? "EDIT" : "PENDING"}
+                      {marker ? `EDIT: ${marker.correctTrick}` : "PENDING (SET TIME & NAME)"}
                     </span>
                   </button>
                 );
               })}
             </div>
             
-            {data.markers.length === data.trickCount && (
-              <div className="mt-auto pt-4">
+            {/* Always accessible Save button in overview if at least 1 trick is created */}
+            {data.markers.length > 0 && (
+              <div className="mt-auto pt-4 space-y-2">
                 <button
-                  onClick={() => setStep("done")}
-                  className="w-full bg-white text-black p-3 font-display text-3xl hover:bg-red-600 hover:text-white transition-colors uppercase border-2 border-black"
+                  onClick={() => onFinish(data)}
+                  className="w-full bg-green-500 text-black p-3.5 font-display text-2xl hover:bg-green-400 transition-colors uppercase border-2 border-white shadow-[0_0_15px_rgba(34,197,94,0.4)] flex items-center justify-center gap-2"
                 >
-                  Finish
+                  <Check className="w-6 h-6 stroke-[3]" />
+                  Save Clip to Stash {data.markers.length < data.trickCount ? `(${data.markers.length}/${data.trickCount} Tricks)` : ""}
                 </button>
               </div>
             )}
@@ -974,15 +1003,19 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
             <div className="mt-auto pt-1 flex gap-2">
               <button 
                 onClick={() => goToTrickTime(currentTrickIndex)}
-                className="flex-1 bg-black/90 border-2 border-white text-white p-3 font-display text-xl border-2 border-white  rounded-none  hover:scale-105 transition-transform"
+                className="flex-1 bg-black/90 border-2 border-white text-white p-3 font-display text-xl border-2 border-white rounded-none hover:scale-105 transition-transform"
               >
                 Back
               </button>
               <button 
-                onClick={saveTrick}
-                className="flex-1 bg-green-500 text-black p-3 font-display text-xl border-2 border-white  rounded-none hover:scale-105 transition-transform"
+                onClick={() => saveTrick(false)}
+                className="flex-1 bg-green-500 text-black p-3 font-display text-xl border-2 border-white rounded-none hover:scale-105 transition-transform flex items-center justify-center gap-1.5"
               >
-                Save
+                {data.trickCount === 1 
+                  ? "Save Clip" 
+                  : currentTrickIndex + 1 < data.trickCount 
+                    ? `Next (Trick ${currentTrickIndex + 2}/${data.trickCount})` 
+                    : "Save Clip"}
               </button>
             </div>
           </div>

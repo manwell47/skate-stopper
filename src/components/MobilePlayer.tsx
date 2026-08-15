@@ -145,7 +145,12 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
           }
         }
 
-        if ((currentRef.gameState === "playing_feedback" || currentRef.gameState === "replaying_trick" || currentRef.gameState === "replaying_whole") && currentRef.marker && time >= currentRef.marker.pauseTime + 1.4) {
+        const isSingleTrick = lineData.videoType === "Single" || lineData.markers.length <= 1;
+        const targetEndTime = isSingleTrick && currentRef.clipEndTime 
+          ? currentRef.clipEndTime 
+          : (currentRef.marker ? currentRef.marker.pauseTime + 1.4 : 9999);
+
+        if ((currentRef.gameState === "playing_feedback" || currentRef.gameState === "replaying_trick" || currentRef.gameState === "replaying_whole") && time >= targetEndTime) {
           playerRef.current.pauseVideo();
           setGameState("feedback_paused");
         }
@@ -348,8 +353,12 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
     return (
       <div className="flex-1 flex flex-col p-6 items-center justify-start space-y-6 bg-zinc-950 relative overflow-y-auto pt-16 font-sans">
         <div className="absolute inset-0 vhs-overlay z-0" />
-        <button onClick={onBack} className="absolute top-1 left-1 z-10 text-white hover:text-red-500 transition-colors p-5">
-          <ChevronLeft className="w-8 h-8" strokeWidth={3} />
+        <button 
+          onClick={onBack} 
+          className="absolute top-3 left-3 z-50 p-2 bg-black/90 border-2 border-white text-white hover:bg-white hover:text-black transition-transform active:scale-95 shadow-[3px_3px_0px_#000] flex items-center justify-center cursor-pointer"
+          title="Go back"
+        >
+          <ChevronLeft className="w-6 h-6" strokeWidth={3} />
         </button>
         <div className="text-center space-y-2 relative z-10">
           <h2 className="text-5xl font-display text-white drop-shadow-[2px_2px_0_rgba(255,0,0,0.8)] glitch-text" data-text="CREW">CREW</h2>
@@ -453,7 +462,8 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
         <div className="p-2.5 sm:p-3 bg-black flex items-center justify-between shrink-0 relative z-50 border-b border-white/20">
           <button
             onClick={onBack}
-            className="text-white hover:text-red-500 transition-colors p-2 active:scale-95 bg-zinc-900 border border-white/30 shadow-[2px_2px_0px_#000] cursor-pointer"
+            className="p-2 bg-black/90 border-2 border-white text-white hover:bg-white hover:text-black transition-transform active:scale-95 shadow-[3px_3px_0px_#000] flex items-center justify-center cursor-pointer"
+            title="Go back"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={3} />
           </button>
@@ -676,7 +686,8 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                       <div className="grid grid-cols-2 gap-x-8 gap-y-6 w-full px-4 overflow-visible">
                         {shuffledOptions.map((opt, i) => {
                           // 4 clean 2x2 rectangular vinyl sticker designs with generous breathing room under axle while covering the Gemini logo on the bottom-right wood:
-                          const rowShiftClass = i < 2 ? "mt-[30px]" : "mt-[220px]";
+                          // Lower row (i >= 2) shifted up by half thickness to sit cleanly on deck tail without cutting off:
+                          const rowShiftClass = i < 2 ? "mt-[20px]" : "mt-[105px]";
 
                           const stickerConfigs = [
                             // Sticker 0 (Top-Left): Classic "HELLO MY NAME IS" Slap Tag

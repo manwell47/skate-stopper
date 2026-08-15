@@ -43,6 +43,30 @@ const playlist = [
 
 const DEFAULT_LINES: LineData[] = [
   {
+    "videoId": "_QEykN3Uj3o",
+    "skater": "P ROD",
+    "videoPart": "Paul Rodriguez 2008 VX Raw Files",
+    "lineName": "LEDGE 1",
+    "title": "P ROD - Paul Rodriguez 2008 VX Raw Files - LEDGE 1",
+    "videoType": "Single",
+    "trickCount": 1,
+    "clipStartTime": 1.0011750019073486,
+    "clipEndTime": 5.381980977111817,
+    "markers": [
+      {
+        "id": "1786804499881",
+        "pauseTime": 2.4768559389648437,
+        "correctTrick": "Fakie 5-0 to Fakie Kickflip out",
+        "falseTricks": [
+          "Fakie Kickflip to 5-0",
+          "Fakie Tailslide to Fakie Kickflip out",
+          "Fakie 5-0 to Fakie Bigspin out"
+        ],
+        "isCustomText": false
+      }
+    ]
+  },
+  {
     "videoId": "fJhqj5fo35Y",
     "skater": "yuto puto horigome",
     "videoPart": "New Balance Numeric | Southerly",
@@ -206,7 +230,7 @@ export default function App() {
   const pitchAnimRef = useRef<number | null>(null);
 
   const [lines, setLines] = useState<LineData[]>(() => {
-    const saved = localStorage.getItem("skate_stopper_lines_v3");
+    const saved = localStorage.getItem("skate_stopper_lines_v4");
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -222,7 +246,7 @@ export default function App() {
   const [editingLineIndex, setEditingLineIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    localStorage.setItem("skate_stopper_lines_v3", JSON.stringify(lines));
+    localStorage.setItem("skate_stopper_lines_v4", JSON.stringify(lines));
   }, [lines]);
 
   const [isMuted, setIsMuted] = useState(false);
@@ -557,7 +581,7 @@ export default function App() {
               setLines(newLines);
               setCurrentLineData(null);
               setEditingLineIndex(null);
-              setAppState("HOME");
+              setAppState("STASH");
             }}
             onBack={(data) => {
               setCurrentLineData(data);

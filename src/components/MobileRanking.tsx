@@ -31,8 +31,12 @@ export default function MobileRanking({ onBack }: Props) {
     <div className="flex-1 flex flex-col p-6 items-center justify-start space-y-6 bg-zinc-950 overflow-y-auto relative font-sans pt-4">
       <div className="absolute inset-0 vhs-overlay z-0" />
       
-      <button onClick={onBack} className="absolute top-1 left-1 z-10 text-white hover:text-red-500 transition-colors p-5">
-        <ChevronLeft className="w-8 h-8" strokeWidth={3} />
+      <button 
+        onClick={onBack} 
+        className="absolute top-3 left-3 z-50 p-2 bg-black/90 border-2 border-white text-white hover:bg-white hover:text-black transition-transform active:scale-95 shadow-[3px_3px_0px_#000] flex items-center justify-center cursor-pointer"
+        title="Go back"
+      >
+        <ChevronLeft className="w-6 h-6" strokeWidth={3} />
       </button>
 
       <button onClick={handleClear} className="absolute top-4 right-4 z-10 text-white hover:text-red-500 transition-colors p-2">
