@@ -203,7 +203,10 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
   const goToTrickTime = (targetTrickIndex: number, currentData: LineData = data) => {
     setStep("trick_time");
     let targetTime = currentData.clipStartTime || 0;
-    if (targetTrickIndex === 0) {
+    const savedTrick = currentData.markers[targetTrickIndex];
+    if (savedTrick) {
+      targetTime = savedTrick.pauseTime;
+    } else if (targetTrickIndex === 0) {
       targetTime += 1;
     } else if (targetTrickIndex > 0 && currentData.markers[targetTrickIndex - 1]) {
       targetTime = currentData.markers[targetTrickIndex - 1].pauseTime + 1.5;
@@ -705,7 +708,7 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
         {step === "trick_time" && (
           <div className="space-y-2 flex-1 flex flex-col">
             <div className="text-center space-y-1 ">
-              <h3 className="text-xl font-display text-red-600 drop-">Trick {currentTrickIndex + 1} de {data.trickCount}</h3>
+              <h3 className="text-xl font-display text-red-600 drop-">Trick {currentTrickIndex + 1} of {data.trickCount}</h3>
               <p className="text-[10px] text-zinc-300 font-sans font-bold bg-black px-2 inline-block rounded-none">Pause video right before pop.</p>
             </div>
 
@@ -996,7 +999,7 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
 
             <div className="mt-auto pt-1 flex gap-2">
               <button 
-                onClick={() => goToTrickTime(currentTrickIndex)}
+                onClick={() => setStep("trick_time")}
                 className="flex-1 bg-black/90 border-2 border-white text-white p-3 font-display text-xl border-2 border-white rounded-none hover:scale-105 transition-transform"
               >
                 Back
@@ -1054,7 +1057,7 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
                       setData({ ...data, markers: newMarkers });
                       if (newMarkers.length === 0) {
                         setCurrentTrickIndex(0);
-                        goToTrickTime(0);
+                        goToTrickTime(0, { ...data, markers: newMarkers });
                       }
                     }} className="p-2 bg-red-500 text-white border-2 border-black rounded-none hover:scale-110 transition-transform">
                       <Trash2 className="w-4 h-4" />
