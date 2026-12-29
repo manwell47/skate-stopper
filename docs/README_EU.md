@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - Benetako Skate Jokoa
 
 <div align="center">
-  <img src="../public/skate_cover.png" width="400" alt="Skate Stopper Azala" />
+  <img src="../public/skate_cover.webp" width="400" alt="Skate Stopper Azala" />
   <p><em>90eko hamarkadako VHS Zinta eta Skate Zine Giroko Trivia Jokoa</em></p>
 
   <br />

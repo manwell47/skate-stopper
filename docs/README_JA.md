@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - 本格スケートボード・トリビアゲーム
 
 <div align="center">
-  <img src="../public/skate_cover.png" width="400" alt="Skate Stopper カバー" />
+  <img src="../public/skate_cover.webp" width="400" alt="Skate Stopper カバー" />
   <p><em>90年代VHSビデオテープ＆スケートマガジンの世界観</em></p>
 
   <br />

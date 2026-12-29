@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - Le Jeu de Skate Ultime
 
 <div align="center">
-  <img src="../public/skate_cover.png" width="400" alt="Skate Stopper Cover" />
+  <img src="../public/skate_cover.webp" width="400" alt="Skate Stopper Cover" />
   <p><em>Jeu de Trivia Rétro VHS & Zine de Skate Années 90</em></p>
 
   <br />

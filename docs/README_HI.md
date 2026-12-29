@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - असली स्केटबोर्डिंग ट्रिविया गेम
 
 <div align="center">
-  <img src="../public/skate_cover.png" width="400" alt="Skate Stopper Cover" />
+  <img src="../public/skate_cover.webp" width="400" alt="Skate Stopper Cover" />
   <p><em>90 के दशक की VHS टेप और स्केट ज़ीन शैली का अनुभव</em></p>
 
   <br />

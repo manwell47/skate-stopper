@@ -16,25 +16,25 @@ const baseUrl = import.meta.env.BASE_URL;
 const playlist = [
   `${baseUrl}1980s.mp3`,
   `${baseUrl}aaron kyro - sample.mp3`,
-  `${baseUrl}Akita.wav`,
-  `${baseUrl}alegre v2.wav`,
-  `${baseUrl}Baby.wav`,
+  `${baseUrl}Akita.mp3`,
+  `${baseUrl}alegre v2.mp3`,
+  `${baseUrl}Baby.mp3`,
   `${baseUrl}baseRap_sinNotoriousBIG.mp3`,
   `${baseUrl}Color.mp3`,
-  `${baseUrl}crepitar instru.wav`,
+  `${baseUrl}crepitar instru.mp3`,
   `${baseUrl}Gameboy.mp3`,
-  `${baseUrl}instru arcade soul 20251226.wav`,
-  `${baseUrl}Intro.wav`,
-  `${baseUrl}Life.wav`,
+  `${baseUrl}instru arcade soul 20251226.mp3`,
+  `${baseUrl}Intro.mp3`,
+  `${baseUrl}Life.mp3`,
   `${baseUrl}Mist.mp3`,
   `${baseUrl}Nightmares.mp3`,
   `${baseUrl}Omino.mp3`,
   `${baseUrl}Please don't go.mp3`,
   `${baseUrl}prueba high gain long v2 knockedloose denzelcurry-01.mp3`,
   `${baseUrl}sample 2 - japanese.mp3`,
-  `${baseUrl}Schoolyard.wav`,
+  `${baseUrl}Schoolyard.mp3`,
   `${baseUrl}Stab.mp3`,
-  `${baseUrl}Sus.wav`,
+  `${baseUrl}Sus.mp3`,
   `${baseUrl}Tandem.mp3`,
   `${baseUrl}Ten.mp3`,
   `${baseUrl}The way it is.mp3`,
@@ -383,7 +383,7 @@ export default function App() {
     const btn = target.closest('button');
     if (btn && !btn.classList.contains('no-skid')) {
       try {
-        const audio = new Audio(`${baseUrl}skid.wav`);
+        const audio = new Audio(`${baseUrl}skid.mp3`);
         audio.volume = 0.35;
         if ('preservesPitch' in audio) (audio as any).preservesPitch = false;
         if ('webkitPreservesPitch' in audio) (audio as any).webkitPreservesPitch = false;
@@ -467,7 +467,7 @@ export default function App() {
       />
       <audio 
         ref={tictacRef} 
-        src={`${baseUrl}tictac.wav`} 
+        src={`${baseUrl}tictac.mp3`} 
         loop
         preload="auto"
       />

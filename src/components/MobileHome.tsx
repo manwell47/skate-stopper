@@ -67,7 +67,7 @@ export default function MobileHome({ showWelcomePopup, onPopupComplete, onPlayCl
       >
         {/* Magazine Background Cover */}
         <img 
-          src={`${import.meta.env.BASE_URL}skate_cover.png`} 
+          src={`${import.meta.env.BASE_URL}skate_cover.webp`} 
           alt="Skate Cover" 
           className="absolute inset-0 w-full h-full object-cover z-0 filter contrast-125 brightness-75 pointer-events-none"
         />

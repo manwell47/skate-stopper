@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - The Pure Skateboarding Game
 
 <div align="center">
-  <img src="public/skate_cover.png" width="400" alt="Skate Stopper Cover" />
+  <img src="public/skate_cover.webp" width="400" alt="Skate Stopper Cover" />
   <p><em>90s VHS Tape & Skate Zine Trivia Experience</em></p>
 
   <br />
@@ -75,7 +75,7 @@ Permite importar partes de vídeo de YouTube (o rondas completas de skate), cata
 
 - **🔊 Sonidos, Estética VHS 90s & Botón Mute**:
   - Botón **`🔊 MUSIC` / `🔇 MUTED`** en la portada para activar o silenciar la música noventera en cualquier momento.
-  - Sonidos retro (`skid.wav`, `tictac.wav`), animaciones CRT, insignias de pegatina rasgada, código de barras vintage (`4 7 0 1 4 6 6 6`) y tipografía retro pixel (`VT323`).
+  - Sonidos retro (`skid.mp3`, `tictac.mp3`), animaciones CRT, insignias de pegatina rasgada, código de barras vintage (`4 7 0 1 4 6 6 6`) y tipografía retro pixel (`VT323`).
 
 ---
 

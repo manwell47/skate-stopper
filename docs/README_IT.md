@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - Il Vero Gioco di Skateboard
 
 <div align="center">
-  <img src="../public/skate_cover.png" width="400" alt="Skate Stopper Cover" />
+  <img src="../public/skate_cover.webp" width="400" alt="Skate Stopper Cover" />
   <p><em>Esperienza Trivia Stile VHS Anni '90 & Skate Zine</em></p>
 
   <br />

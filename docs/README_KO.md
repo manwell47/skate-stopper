@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - 리얼 스케이트보드 퀴즈 게임
 
 <div align="center">
-  <img src="../public/skate_cover.png" width="400" alt="Skate Stopper 커버" />
+  <img src="../public/skate_cover.webp" width="400" alt="Skate Stopper 커버" />
   <p><em>90년대 VHS 비디오 테이프 & 스케이트 매거진 감성의 트릭 퀴즈</em></p>
 
   <br />

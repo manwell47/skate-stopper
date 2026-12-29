@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - O Jogo Definitivo de Skate
 
 <div align="center">
-  <img src="../public/skate_cover.png" width="400" alt="Skate Stopper Cover" />
+  <img src="../public/skate_cover.webp" width="400" alt="Skate Stopper Cover" />
   <p><em>Experiência de Trivia no estilo Fita VHS dos Anos 90 e Zine de Skate</em></p>
 
   <br />

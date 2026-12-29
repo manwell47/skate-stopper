@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - Aito Skeittitriviapeli
 
 <div align="center">
-  <img src="../public/skate_cover.png" width="400" alt="Skate Stopper Cover" />
+  <img src="../public/skate_cover.webp" width="400" alt="Skate Stopper Cover" />
   <p><em>90-luvun VHS-kasettien & skeittilehtien tunnelmaa</em></p>
 
   <br />

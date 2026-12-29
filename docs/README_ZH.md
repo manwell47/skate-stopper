@@ -1,7 +1,7 @@
 # 🛹 SKATE STOPPER - 纯正滑板问答游戏
 
 <div align="center">
-  <img src="../public/skate_cover.png" width="400" alt="Skate Stopper 封面" />
+  <img src="../public/skate_cover.webp" width="400" alt="Skate Stopper 封面" />
   <p><em>90年代 VHS 录像带与滑板杂志风格的动作竞猜游戏</em></p>
 
   <br />

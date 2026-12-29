@@ -723,7 +723,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                   <path id="memeCurve" d="M 380,860 Q 848,730 1316,860" fill="transparent" />
                 </defs>
 
-                <image href={`${import.meta.env.BASE_URL}tabla.png`} x="0" y="0" width="1696" height="2528" />
+                <image href={`${import.meta.env.BASE_URL}tabla.webp`} x="0" y="0" width="1696" height="2528" />
 
                 {(() => {
                   const rawName = players[currentPlayerGuessingIndex].name.toUpperCase();
