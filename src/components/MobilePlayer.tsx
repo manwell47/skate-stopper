@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import YouTube, { YouTubePlayer, YouTubeProps } from "react-youtube";
 import { LineData, TrickMarker } from "../types";
-import { ChevronLeft, Play, RotateCcw, Trash2 } from "lucide-react";
+import { ChevronLeft, ExternalLink, Play, RotateCcw, Trash2, Volume2 } from "lucide-react";
 
 const VOTE_MEMES = [
   "WHAT THE HELL IS HE TRYING?",
@@ -19,6 +19,28 @@ const VOTE_MEMES = [
   "BRO THINKS HE'S MULLEN"
 ];
 
+// https://developers.google.com/youtube/iframe_api_reference#onError
+const API_LOAD_ERROR = 0; // Ours: the YouTube script itself failed to load
+const YOUTUBE_NOT_LOADING = "YouTube isn't loading. Check your connection or your ad blocker.";
+const getVideoErrorMessage = (code: number) => {
+  if (code === API_LOAD_ERROR) return YOUTUBE_NOT_LOADING;
+  if (code === 2) return "This clip has a broken YouTube link.";
+  if (code === 100) return "This video was deleted or made private.";
+  if (code === 101 || code === 150) return "The owner doesn't allow this video outside YouTube.";
+  return "YouTube couldn't play this video.";
+};
+
+// If the YouTube API script failed to load, react-youtube never asks for it again.
+// Its ready callback is still registered, so requesting the script again is enough.
+const reloadYouTubeApiIfMissing = () => {
+  const w = window as any;
+  if (w.YT?.Player) return;
+  delete w.YT;
+  const script = document.createElement("script");
+  script.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(script);
+};
+
 interface Props {
   lineData: LineData;
   onBack: () => void;
@@ -35,7 +57,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
   const [currentMeme, setCurrentMeme] = useState(VOTE_MEMES[0]);
 
   const [currentMarkerIndex, setCurrentMarkerIndex] = useState(0);
-  const [gameState, setGameState] = useState<"ready" | "playing_to_pause" | "guessing" | "playing_feedback" | "feedback_paused" | "replaying_trick" | "replaying_whole" | "playing_to_end" | "jury" | "finished">("ready");
+  const [gameState, setGameState] = useState<"ready" | "starting" | "playing_to_pause" | "guessing" | "playing_feedback" | "feedback_paused" | "replaying_trick" | "replaying_whole" | "playing_to_end" | "jury" | "finished">("ready");
 
   const [shuffledOptions, setShuffledOptions] = useState<string[]>([]);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -57,6 +79,35 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
   const leaderboardUpdatedRef = useRef(false);
   const [leaderboard, setLeaderboard] = useState<{ name: string, score: number }[]>([]);
 
+  const clipStart = lineData.clipStartTime || 0;
+  const [playerKey, setPlayerKey] = useState(0);
+  const [playerReady, setPlayerReady] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [videoError, setVideoError] = useState<number | null>(null);
+  const [isVideoMuted, setIsVideoMuted] = useState(false);
+  const [needsTap, setNeedsTap] = useState(false);
+  const [waitLevel, setWaitLevel] = useState<0 | 1 | 2>(0);
+  const playWhenReadyRef = useRef(false);
+  const wantsSoundRef = useRef(false);
+  const resumeTimeRef = useRef(clipStart);
+
+  // The game wants the video running, but YouTube may be showing an ad, buffering or blocking autoplay.
+  // Meanwhile the video must accept taps, so the ad can be skipped or playback started by hand.
+  const expectsPlayback = ["starting", "playing_to_pause", "playing_feedback", "replaying_trick", "replaying_whole", "playing_to_end"].includes(gameState)
+    || (gameState === "guessing" && loopSpeed > 0);
+  const isWaiting = expectsPlayback && !isPlaying && videoError === null;
+  const showTapHint = isWaiting && needsTap;
+
+  useEffect(() => {
+    setWaitLevel(0);
+    if (!isWaiting) return;
+    const hintTimer = setTimeout(() => setWaitLevel(1), 2000);
+    const helpTimer = setTimeout(() => setWaitLevel(2), 10000);
+    return () => {
+      clearTimeout(hintTimer);
+      clearTimeout(helpTimer);
+    };
+  }, [isWaiting, playerKey]);
 
 
   useEffect(() => {
@@ -112,14 +163,52 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
     }
   }, [currentMarkerIndex, marker, gameState, lineData]);
 
+  const startPlayback = (player: YouTubePlayer) => {
+    player.seekTo(resumeTimeRef.current, true);
+    player.playVideo();
+  };
+
+  const handleAutoplayBlocked = (player: YouTubePlayer) => {
+    if (wantsSoundRef.current) {
+      setNeedsTap(true);
+      return;
+    }
+    // Browsers allow muted playback without a tap on the video itself
+    player.mute();
+    player.playVideo();
+    setIsVideoMuted(true);
+  };
+
   const onReady: YouTubeProps['onReady'] = (event) => {
-    playerRef.current = event.target;
-    event.target.seekTo(lineData.clipStartTime, true);
+    const player = event.target;
+    playerRef.current = player;
+    setPlayerReady(true);
+    // react-youtube doesn't expose this event
+    (player as any).addEventListener("onAutoplayBlocked", () => handleAutoplayBlocked(player));
+    if (playWhenReadyRef.current) {
+      playWhenReadyRef.current = false;
+      startPlayback(player);
+    }
+  };
+
+  const onError: YouTubeProps['onError'] = (event) => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    setIsPlaying(false);
+    setVideoError(event.data ?? API_LOAD_ERROR);
   };
 
   const onStateChange: YouTubeProps['onStateChange'] = (event) => {
+    setIsPlaying(event.data === 1);
     if (event.data === 1) {
-      if (stateRef.current.gameState === "ready") {
+      setNeedsTap(false);
+      const { gameState: currentState, marker: currentMarker } = stateRef.current;
+      if (currentState === "ready" || currentState === "starting") {
+        // An ad can make YouTube forget the requested start position
+        const time = event.target.getCurrentTime() as unknown as number;
+        const startTime = resumeTimeRef.current;
+        if (time < startTime - 1.5 || (currentMarker && time > currentMarker.pauseTime)) {
+          event.target.seekTo(startTime, true);
+        }
         setGameState("playing_to_pause");
       }
 
@@ -128,6 +217,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
         if (!playerRef.current) return;
         const time = playerRef.current.getCurrentTime();
         const currentRef = stateRef.current;
+        if (time > clipStart) resumeTimeRef.current = time;
 
         if (currentRef.gameState === "playing_to_pause" && currentRef.marker && time >= currentRef.marker.pauseTime) {
           setGameState("guessing");
@@ -322,10 +412,37 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
   };
 
   const handleStartGame = () => {
+    // The round starts in onStateChange, once YouTube confirms the video is running
+    setGameState("starting");
     if (playerRef.current) {
-      playerRef.current.playVideo();
+      startPlayback(playerRef.current);
+    } else {
+      playWhenReadyRef.current = true;
     }
-    setGameState("playing_to_pause");
+  };
+
+  const handleRetryVideo = () => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    playerRef.current = null;
+    playWhenReadyRef.current = gameState !== "ready";
+    setPlayerReady(false);
+    setIsPlaying(false);
+    setIsVideoMuted(false);
+    setNeedsTap(false);
+    setVideoError(null);
+    setPlayerKey(prev => prev + 1);
+    reloadYouTubeApiIfMissing();
+  };
+
+  const handleEnableSound = () => {
+    // Some browsers pause the video here. If so, a tap on the video resumes it with sound.
+    wantsSoundRef.current = true;
+    setIsVideoMuted(false);
+    setNeedsTap(true); // Only shown if the video stops; cleared as soon as it plays
+    if (playerRef.current) {
+      playerRef.current.unMute();
+      playerRef.current.setVolume(100);
+    }
   };
 
   const opts: YouTubeProps['opts'] = {
@@ -339,6 +456,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
       disablekb: 1,
       playsinline: 1,
       enablejsapi: 1,
+      start: Math.floor(clipStart),
       origin: typeof window !== 'undefined' && window.location.origin && window.location.origin !== 'null' ? window.location.origin : undefined,
     },
   };
@@ -350,6 +468,26 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
     setPlayers(validNames.map(name => ({ name, score: 0 })));
     setAliasConfirmed(true);
   };
+
+  const videoHelpButtons = (
+    <div className="flex gap-2 w-full max-w-sm">
+      <button type="button" onClick={handleRetryVideo} className="flex-1 sticker-button p-0.5 bg-white torn-edge group">
+        <div className="bg-black text-white font-sans font-bold text-xs py-2.5 flex items-center justify-center gap-1 group-hover:bg-red-600 transition-colors uppercase">
+          <RotateCcw className="w-3.5 h-3.5" /> RETRY
+        </div>
+      </button>
+      <a
+        href={`https://www.youtube.com/watch?v=${encodeURIComponent(lineData.videoId)}&t=${Math.floor(clipStart)}s`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex-1 sticker-button p-0.5 bg-white torn-edge group"
+      >
+        <div className="bg-black text-white font-sans font-bold text-xs py-2.5 flex items-center justify-center gap-1 group-hover:bg-red-600 transition-colors uppercase">
+          <ExternalLink className="w-3.5 h-3.5" /> OPEN IN YOUTUBE
+        </div>
+      </a>
+    </div>
+  );
 
   if (!aliasConfirmed) {
     return (
@@ -479,22 +617,24 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
         </div>
 
         {/* Video Container (Proportional 16:9 Aspect Video) */}
-        <div className="relative aspect-video w-full bg-black shrink-0 z-40 fisheye-container flex-1">
-          <div className={`w-full h-full transition-all duration-300 relative ${gameState === 'guessing' && loopSpeed > 0 ? 'filter contrast-150 saturate-50 sepia-[.3] blur-[0.5px]' : ''}`}>
+        <div className={`relative aspect-video w-full bg-black shrink-0 z-40 flex-1 ${waitLevel > 0 || showTapHint || videoError !== null ? '' : 'fisheye-container'}`}>
+          <div className={`w-full h-full transition-all duration-300 relative ${isWaiting ? 'pointer-events-auto' : 'pointer-events-none'} ${gameState === 'guessing' && loopSpeed > 0 ? 'filter contrast-150 saturate-50 sepia-[.3] blur-[0.5px]' : ''}`}>
             <YouTube
+              key={playerKey}
               videoId={lineData.videoId}
               opts={opts}
               onReady={onReady}
               onStateChange={onStateChange}
-              className="w-full h-full pointer-events-none"
-              iframeClassName="w-full h-full pointer-events-none"
+              onError={onError}
+              className="w-full h-full"
+              iframeClassName="w-full h-full"
             />
-            {gameState === 'guessing' && loopSpeed > 0 && <div className="absolute inset-0 crt-static z-20" />}
-            {gameState === 'ready' && (
+            {gameState === 'guessing' && loopSpeed > 0 && <div className="absolute inset-0 crt-static z-20 pointer-events-none" />}
+            {gameState === 'ready' && videoError === null && (
               <button
                 type="button"
                 onClick={handleStartGame}
-                className="absolute inset-0 z-50 bg-black/40 flex items-center justify-center cursor-pointer group active:scale-98 transition-transform"
+                className="pointer-events-auto absolute inset-0 z-50 bg-black/40 flex items-center justify-center cursor-pointer group active:scale-98 transition-transform"
                 title="Tap to play video"
               >
                 <div className="bg-red-600/90 text-white px-6 py-3 border-2 border-white shadow-[4px_4px_0_0_#000] group-hover:scale-105 transition-transform flex items-center gap-3">
@@ -507,7 +647,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
 
           {/* Status REC / PAUSE Badge */}
           <div className="absolute bottom-2 left-2 z-30 pointer-events-none">
-            {gameState === "playing_to_pause" && (
+            {gameState === "playing_to_pause" && waitLevel === 0 && (
               <div className="bg-black/80 border border-red-600 px-2 py-0.5 text-red-500 font-bold text-xs flex items-center gap-1.5">
                 <div className="w-2 h-2 bg-red-500 rounded-full animate-rec-blink" />
                 REC
@@ -519,6 +659,16 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
               </div>
             )}
           </div>
+
+          {isVideoMuted && isPlaying && (
+            <button
+              type="button"
+              onClick={handleEnableSound}
+              className="no-skid absolute top-2 right-2 z-50 bg-black/90 border-2 border-white text-white px-2 py-1 font-sans font-bold text-xs uppercase flex items-center gap-1.5 cursor-pointer"
+            >
+              <Volume2 className="w-4 h-4" /> SOUND ON
+            </button>
+          )}
 
           {/* Progress Bar */}
           <div className="absolute bottom-0 left-0 h-1 bg-white/20 w-full z-20">
@@ -540,7 +690,13 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
           </div>
         )}
 
-        {gameState === "ready" ? (
+        {videoError !== null ? (
+          <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 p-4" role="alert">
+            <p className="text-3xl font-display text-red-500 tracking-widest uppercase">TAPE JAMMED</p>
+            <p className="text-sm font-sans font-bold text-white/80">{getVideoErrorMessage(videoError)}</p>
+            {videoHelpButtons}
+          </div>
+        ) : gameState === "ready" ? (
           <div className="flex-1 flex flex-col items-center justify-center relative p-4">
             <button
               type="button"
@@ -874,10 +1030,18 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
             )}
           </div>
         ) : (
-          <div className="flex-1 flex flex-col items-center justify-center text-center">
+          <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 p-4">
             <p className="text-3xl font-display text-white/50 tracking-widest animate-pulse">
-              {gameState === "playing_feedback" ? "JUDGING..." : "PLAYING..."}
+              {showTapHint ? "TAP THE VIDEO" : gameState === "starting" || waitLevel > 0 ? "LOADING TAPE..." : gameState === "playing_feedback" ? "JUDGING..." : "PLAYING..."}
             </p>
+            {(waitLevel > 0 || showTapHint) && (
+              <p className="text-sm font-sans font-bold text-white/80 max-w-sm" role="status">
+                {!playerReady && waitLevel === 2
+                  ? YOUTUBE_NOT_LOADING
+                  : "If there's an ad, skip it on the video. If the video is stopped, tap it. The game continues on its own."}
+              </p>
+            )}
+            {waitLevel === 2 && videoHelpButtons}
           </div>
         )}
       </div>
