@@ -28,7 +28,8 @@ const getVideoErrorMessage = (code: number) => {
   if (code === API_LOAD_ERROR) return YOUTUBE_NOT_LOADING;
   if (code === 2) return "This clip has a broken YouTube link.";
   if (code === 100) return "This video was deleted or made private.";
-  if (code === 101 || code === 150) return "The owner doesn't allow this video outside YouTube.";
+  // YouTube also sends these when it asks the viewer to sign in to prove they are not a bot
+  if (code === 101 || code === 150) return "YouTube won't play this video here. It may be asking you to sign in, or the owner may not allow it. Try opening it in YouTube.";
   return "YouTube couldn't play this video.";
 };
 
