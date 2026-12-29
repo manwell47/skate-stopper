@@ -4,6 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>SKATE STOPPER - The Pure Skateboarding Game</title>
+    <meta name="description" content="Skate Stopper is a free browser game: watch real skate clips, stop right before the pop and guess the trick. Play solo or with friends, 90s VHS style." />
+    <link rel="canonical" href="https://manwell47.github.io/skate-stopper/" />
+    <meta name="google-site-verification" content="u_Soik9X_Op6_wCCv-fcGPVl-Zn5F-9cUgXuBI9cJRY" />
+
+    <!-- Link preview (WhatsApp, social media). The image needs an absolute URL -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Skate Stopper" />
+    <meta property="og:title" content="Skate Stopper - Guess the skate trick" />
+    <meta property="og:description" content="Watch real skate clips, stop right before the pop and guess the trick. Free, in your browser." />
+    <meta property="og:url" content="https://manwell47.github.io/skate-stopper/" />
+    <meta property="og:image" content="https://manwell47.github.io/skate-stopper/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     
     <!-- PWA & Mobile Web App Meta -->
     <meta name="theme-color" content="#000000" />
@@ -17,7 +31,14 @@
     <link rel="manifest" href="/manifest.json" />
   </head>
   <body class="bg-black overflow-hidden select-none">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown while the game loads, and read by search engines. React replaces it -->
+      <main style="padding: 2rem; color: #a1a1aa; font-family: sans-serif">
+        <h1>Skate Stopper: guess the skateboarding trick</h1>
+        <p>A free browser game for skaters. Watch real skate clips from YouTube, stop right before the pop and guess the trick.</p>
+        <p>Play solo or pass the phone around with your friends, add your own clips and climb the ranking, all with a 90s VHS look.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
