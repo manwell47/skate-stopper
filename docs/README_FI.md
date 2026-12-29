@@ -16,7 +16,7 @@
 <div align="center">
 
 **Languages / Idiomas**:  
-[🇪🇸 Español](../README.md) • [🇬🇧 English](README_EN.md) • [🇵🇹 Português](README_PT.md) • [🇫🇷 Français](README_FR.md) • [🇩🇪 Deutsch](README_DE.md) • [🇫🇮 Suomi](README_FI.md) • [🟢 Euskara](README_EU.md) • [🇨🇳 中文](README_ZH.md) • [🇰🇷 한국어](README_KO.md) • [🇯🇵 日本語](README_JA.md) • [🇮🇳 हिन्दी](README_HI.md) • [🇮🇹 Italiano](README_IT.md)
+[🇬🇧 English](../README.md) • [🇪🇸 Español](README_ES.md) • [🇵🇹 Português](README_PT.md) • [🇫🇷 Français](README_FR.md) • [🇩🇪 Deutsch](README_DE.md) • [🇫🇮 Suomi](README_FI.md) • [🟢 Euskara](README_EU.md) • [🇨🇳 中文](README_ZH.md) • [🇰🇷 한국어](README_KO.md) • [🇯🇵 日本語](README_JA.md) • [🇮🇳 हिन्दी](README_HI.md) • [🇮🇹 Italiano](README_IT.md)
 
 </div>
 
