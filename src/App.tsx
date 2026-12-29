@@ -10,6 +10,7 @@ import MobileRanking from "./components/MobileRanking";
 import MobileStash from "./components/MobileStash";
 import MobileLogin from "./components/MobileLogin";
 import { LineData } from "./types";
+import { loadLines, parseImportedLines, saveLines, withoutDuplicates } from "./storage";
 
 const baseUrl = import.meta.env.BASE_URL;
 
@@ -41,6 +42,7 @@ const playlist = [
   `${baseUrl}Vivo.mp3`
 ];
 
+// New clips added here also reach players who already have a stash (see loadLines)
 const DEFAULT_LINES: LineData[] = [
   {
     "videoId": "_QEykN3Uj3o",
@@ -229,24 +231,13 @@ export default function App() {
   const tictacRef = useRef<HTMLAudioElement | null>(null);
   const pitchAnimRef = useRef<number | null>(null);
 
-  const [lines, setLines] = useState<LineData[]>(() => {
-    const saved = localStorage.getItem("skate_stopper_lines_v4");
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch (e) {
-        // fallback
-      }
-    }
-    return DEFAULT_LINES;
-  });
+  const [lines, setLines] = useState<LineData[]>(() => loadLines(DEFAULT_LINES));
 
   const [currentLineData, setCurrentLineData] = useState<LineData | null>(null);
   const [editingLineIndex, setEditingLineIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    localStorage.setItem("skate_stopper_lines_v4", JSON.stringify(lines));
+    saveLines(lines, DEFAULT_LINES);
   }, [lines]);
 
   const [isMuted, setIsMuted] = useState(false);
@@ -422,24 +413,17 @@ export default function App() {
         const decompressed = LZString.decompressFromBase64(text.trim());
         if (decompressed) dataStr = decompressed;
       }
-      let raw = JSON.parse(dataStr);
-      if (!Array.isArray(raw)) raw = [raw];
-      const importedLines = raw as LineData[];
-      if (importedLines.length > 0 && importedLines[0].videoId) {
-        setLines((prev) => {
-          const newUnique = importedLines.filter(
-            imp => !prev.some(p => p.videoId === imp.videoId && p.clipStartTime === imp.clipStartTime)
-          );
-          if (newUnique.length === 0) {
-            alert("Imported clips already exist in your stash.");
-            return prev;
-          }
-          alert(`${newUnique.length} clip(s) successfully added to your stash!`);
-          return [...prev, ...newUnique];
-        });
-      } else {
-        throw new Error("Invalid format");
+      const { lines: importedLines, skipped } = parseImportedLines(JSON.parse(dataStr));
+      if (importedLines.length === 0) throw new Error("No playable clips");
+
+      const newLines = withoutDuplicates(importedLines, lines);
+      const skippedNote = skipped > 0 ? ` ${skipped} incomplete clip(s) were left out.` : "";
+      if (newLines.length === 0) {
+        alert(`Imported clips already exist in your stash.${skippedNote}`);
+        return;
       }
+      setLines([...lines, ...newLines]);
+      alert(`${newLines.length} clip(s) successfully added to your stash!${skippedNote}`);
     } catch (e) {
       alert("Failed to import. Make sure you pasted a valid clip code.");
     }

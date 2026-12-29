@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import YouTube, { YouTubePlayer, YouTubeProps } from "react-youtube";
 import { LineData, TrickMarker } from "../types";
+import { GLOBAL_RANKING_KEY, loadRanking, rankingKey, saveRanking } from "../storage";
+import { isSameTrick } from "../tricks";
 import { ChevronLeft, ExternalLink, Play, RotateCcw, Trash2, Volume2 } from "lucide-react";
 
 const VOTE_MEMES = [
@@ -113,9 +115,8 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
   useEffect(() => {
     if (gameState === "finished" && !leaderboardUpdatedRef.current) {
       leaderboardUpdatedRef.current = true;
-      const key = `skate_stopper_ranking_${lineData.videoId}_${lineData.clipStartTime}`;
-      const saved = localStorage.getItem(key);
-      let currentRanking: { name: string, score: number }[] = saved ? JSON.parse(saved) : [];
+      const key = rankingKey(lineData);
+      const currentRanking = loadRanking(key);
 
       players.forEach(p => {
         currentRanking.push(p);
@@ -123,11 +124,10 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
 
       currentRanking.sort((a, b) => b.score - a.score);
 
-      localStorage.setItem(key, JSON.stringify(currentRanking));
+      saveRanking(key, currentRanking);
       setLeaderboard(currentRanking);
 
-      const globalSaved = localStorage.getItem("skate_stopper_global_ranking");
-      let globalRanking: { name: string, score: number }[] = globalSaved ? JSON.parse(globalSaved) : [];
+      const globalRanking = loadRanking(GLOBAL_RANKING_KEY);
 
       players.forEach(p => {
         const existingPlayer = globalRanking.find(g => g.name === p.name);
@@ -139,7 +139,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
       });
 
       globalRanking.sort((a, b) => b.score - a.score);
-      localStorage.setItem("skate_stopper_global_ranking", JSON.stringify(globalRanking));
+      saveRanking(GLOBAL_RANKING_KEY, globalRanking);
     }
   }, [gameState, players, lineData]);
 
@@ -344,41 +344,6 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
     setGameState("finished");
   };
 
-  const checkTrickMatch = (input: string, target: string) => {
-    if (!input || !target) return false;
-
-    const standardize = (str: string) => str.toLowerCase().replace(/frontside/g, "fs").replace(/backside/g, "bs");
-    const sInput = standardize(input);
-    const sTarget = standardize(target);
-
-    const nInput = sInput.replace(/[^a-z0-9]/g, '');
-    const nTarget = sTarget.replace(/[^a-z0-9]/g, '');
-    if (nInput === nTarget) return true;
-
-    const wordsInput = sInput.replace(/[^a-z0-9\s]/g, '').split(/\s+/).sort().join('');
-    const wordsTarget = sTarget.replace(/[^a-z0-9\s]/g, '').split(/\s+/).sort().join('');
-    if (wordsInput === wordsTarget) return true;
-
-    const aliases = [
-      ["treflip", "360flip", "3flip", "tre"],
-      ["laserflip", "360heelflip", "360heel"],
-      ["rickflip", "fakiefsbigspinheelflip"],
-      ["hardflip", "fsshuvitkickflip", "fspopshuvitkickflip"],
-      ["inwardheelflip", "inwardheel", "bsshuvitheelflip", "bspopshuvitheelflip"],
-      ["varialkickflip", "varialflip", "shuvitkickflip", "popshuvitkickflip"],
-      ["varialheelflip", "varialheel", "fsshuvitheelflip", "fspopshuvitheelflip"],
-      ["caballerial", "fullcab", "fakiefs360", "fakie360", "fakiefs360ollie", "fakie360ollie"],
-      ["halfcab", "fakiefs180", "fakie180", "fakiefs180ollie", "fakie180ollie"],
-      ["bigspin", "360shuvit180", "360popshuvit180"],
-      ["biggerspin", "540shuvit180", "540popshuvit180"]
-    ];
-
-    for (const group of aliases) {
-      if (group.includes(nTarget) && group.includes(nInput)) return true;
-    }
-    return false;
-  };
-
   const handleGuess = (option: string) => {
     if (gameState !== "guessing") return;
 
@@ -393,7 +358,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
 
       setPlayers(prevPlayers => {
         return prevPlayers.map((p, i) => {
-          if (marker && checkTrickMatch(nextGuesses[i], marker.correctTrick)) {
+          if (marker && isSameTrick(nextGuesses[i], marker.correctTrick)) {
             return { ...p, score: p.score + 100 };
           }
           return p;
@@ -918,7 +883,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
             <div className="space-y-1.5 max-h-36 overflow-y-auto">
               {players.map((p, i) => {
                 const guess = currentTrickGuesses[i];
-                const isCorrect = marker && checkTrickMatch(guess, marker.correctTrick);
+                const isCorrect = marker && isSameTrick(guess, marker.correctTrick);
                 const hasChallenged = challenges.some(c => c.playerIndex === i && c.trickIndex === currentMarkerIndex);
                 return (
                   <div key={i} className={`p-1.5 flex justify-between items-center border-l-4 ${isCorrect ? 'border-green-400 bg-green-400/10' : hasChallenged ? 'border-yellow-400 bg-yellow-400/10' : 'border-red-500 bg-red-500/10'}`}>

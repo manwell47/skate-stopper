@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { LineData } from "../types";
+import { extractYouTubeID } from "../youtube";
 import { ChevronLeft } from "lucide-react";
 
 interface Props {
@@ -10,40 +11,35 @@ interface Props {
   onBack: (data: LineData) => void;
 }
 
-export function extractYouTubeID(url: string): string {
-  const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/|youtube\.com\/shorts\/)([^"&?\/\s]{11})/i;
-  const match = url.match(regExp);
-  return match ? match[1] : url;
-}
-
 export default function MobileSetup({ initialData, onVideoPlay, onVideoPause, onSetupComplete, onBack }: Props) {
   const [url, setUrl] = useState(initialData?.videoId ? `https://youtube.com/watch?v=${initialData.videoId}` : "");
   const [skater, setSkater] = useState(initialData?.skater || "");
   const [videoPart, setVideoPart] = useState(initialData?.videoPart || "");
   const [lineName, setLineName] = useState(initialData?.lineName || "");
   const [videoType, setVideoType] = useState<"Ronda" | "Single">(initialData?.videoType || "Ronda");
-  const [trickCount, setTrickCount] = useState(initialData?.trickCount || 1);
+  const [trickCount, setTrickCount] = useState(Math.max(2, initialData?.trickCount || 0)); // Only used for lines; single clips always have 1
+
+  const videoId = extractYouTubeID(url);
 
   useEffect(() => {
-    if (!url) return;
-    const videoId = extractYouTubeID(url);
-    if (videoId && videoId !== url) { // Valid youtube URL
-      fetch(`https://noembed.com/embed?url=${url}`)
-        .then(res => res.json())
-        .then(data => {
-          if (data && data.title && !videoPart) {
-            setVideoPart(data.title);
-          }
-        })
-        .catch(console.error);
-    }
-  }, [url]);
+    if (!videoId) return;
+    let cancelled = false;
+    const videoUrl = encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`);
+    fetch(`https://noembed.com/embed?url=${videoUrl}`)
+      .then(res => res.json())
+      .then(data => {
+        if (!cancelled && data?.title) setVideoPart(prev => prev || data.title);
+      })
+      .catch(console.error);
+    return () => {
+      cancelled = true;
+    };
+  }, [videoId]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!url || !skater || !videoPart || !lineName) return;
+    if (!videoId || !skater || !videoPart || !lineName) return;
 
-    const videoId = extractYouTubeID(url);
     const title = `${skater} - ${videoPart} - ${lineName}`;
     const finalTrickCount = videoType === "Single" ? 1 : trickCount;
 
@@ -62,12 +58,11 @@ export default function MobileSetup({ initialData, onVideoPlay, onVideoPause, on
   };
 
   const handleBack = () => {
-    const videoId = extractYouTubeID(url);
     const title = skater && videoPart && lineName ? `${skater} - ${videoPart} - ${lineName}` : initialData?.title || "";
     const finalTrickCount = videoType === "Single" ? 1 : trickCount;
 
     onBack({
-      videoId,
+      videoId: videoId || "",
       skater,
       videoPart,
       lineName,
@@ -117,7 +112,13 @@ export default function MobileSetup({ initialData, onVideoPlay, onVideoPause, on
               onChange={e => setUrl(e.target.value)}
               placeholder="https://youtube.com/watch?v=..."
               className="zine-input uppercase"
+              aria-invalid={!!url.trim() && !videoId}
             />
+            {url.trim() && !videoId && (
+              <p className="text-xs font-sans font-bold text-red-500" role="alert">
+                That's not a YouTube video link. Copy it from the video's Share button.
+              </p>
+            )}
           </div>
 
           <div className="space-y-1">
@@ -184,7 +185,7 @@ export default function MobileSetup({ initialData, onVideoPlay, onVideoPause, on
 
         <button 
           type="submit"
-          disabled={!url || !skater || !videoPart || !lineName || (videoType === "Ronda" && trickCount < 1)}
+          disabled={!videoId || !skater || !videoPart || !lineName || (videoType === "Ronda" && trickCount < 1)}
           className="w-full sticker-button px-4 py-3 mt-4 bg-white torn-edge group mb-8 disabled:opacity-50 disabled:grayscale"
         >
           <div className="bg-black text-white font-display text-2xl px-4 py-2 flex items-center justify-center gap-2 group-hover:bg-red-600 transition-colors uppercase">

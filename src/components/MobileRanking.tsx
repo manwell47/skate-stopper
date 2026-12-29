@@ -1,28 +1,21 @@
 import React, { useState, useEffect } from "react";
 import { ChevronLeft, Trophy, Trash2 } from "lucide-react";
+import { GLOBAL_RANKING_KEY, loadRanking, RankingEntry } from "../storage";
 
 interface Props {
   onBack: () => void;
-}
-
-interface RankingEntry {
-  name: string;
-  score: number;
 }
 
 export default function MobileRanking({ onBack }: Props) {
   const [ranking, setRanking] = useState<RankingEntry[]>([]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("skate_stopper_global_ranking");
-    if (saved) {
-      setRanking(JSON.parse(saved));
-    }
+    setRanking(loadRanking(GLOBAL_RANKING_KEY));
   }, []);
 
   const handleClear = () => {
     if (window.confirm("¿Seguro que quieres limpiar a los Local Heroes?")) {
-      localStorage.removeItem("skate_stopper_global_ranking");
+      localStorage.removeItem(GLOBAL_RANKING_KEY);
       setRanking([]);
     }
   };

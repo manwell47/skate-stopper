@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { LineData } from "../types";
+import { loadRanking, rankingKey } from "../storage";
 import { Trash2, MoreVertical, Edit2, ChevronLeft, Video, Download, Upload, Trophy, X, Share2 } from "lucide-react";
 
 interface Props {
@@ -25,16 +26,11 @@ export default function MobileStash({ lines, onEdit, onDelete, onExportStash, on
     }
   };
 
-  const getVideoRanking = (line: LineData): {name: string, score: number}[] => {
-    const key = `skate_stopper_ranking_${line.videoId}_${line.clipStartTime}`;
-    const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : [];
-  };
+  const getVideoRanking = (line: LineData) => loadRanking(rankingKey(line));
 
   const handleClearRanking = (line: LineData) => {
     if (window.confirm(`Clear ranking for "${line.lineName}"?`)) {
-      const key = `skate_stopper_ranking_${line.videoId}_${line.clipStartTime}`;
-      localStorage.removeItem(key);
+      localStorage.removeItem(rankingKey(line));
       setActiveRankingLine(null);
     }
   };

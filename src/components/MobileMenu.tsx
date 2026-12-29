@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { LineData } from "../types";
+import { loadRanking, rankingKey } from "../storage";
 import { Play, ChevronLeft, Video, Trophy, X, Trash2 } from "lucide-react";
 
 interface Props {
@@ -11,11 +12,7 @@ interface Props {
 export default function MobileMenu({ lines, onPlay, onBack }: Props) {
   const [activeRankingLine, setActiveRankingLine] = useState<LineData | null>(null);
 
-  const getVideoRanking = (line: LineData): {name: string, score: number}[] => {
-    const key = `skate_stopper_ranking_${line.videoId}_${line.clipStartTime}`;
-    const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : [];
-  };
+  const getVideoRanking = (line: LineData) => loadRanking(rankingKey(line));
 
   return (
     <div 
