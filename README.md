@@ -55,13 +55,13 @@ Permite importar partes de vídeo de YouTube (o rondas completas de skate), cata
   - Importación directa de enlaces de YouTube (partes de vídeo o rondas).
   - Ajuste fino por fotogramas (`+1 frame`, `-1 frame`, `+5 frames`, `-5 frames`) para pausar el vídeo exactamente antes del pop.
   - Generador avanzado de trucos (con combinaciones reales: Slappy, Hippy Jump, Boneless, Casper, Primo, Darkslide, BS/FS Bigspins, endings to Fakie y Revert).
-  - **⚡ Generar Similares**: Generación automática con 1 clic de trucos falsos realistas para desafiar a los jugadores.
+  - **⚡ Generate Fakes**: Generación automática con 1 clic de trucos falsos realistas para desafiar a los jugadores.
 
 - **🎮 Modo Juego & Juicio (Play Mode)**:
   - Partidas multijugador locales (o modo solitario).
   - Reproducción a velocidad reducida (**0.5X** y **0.25X**) con efecto visual CRT static.
   - Memes y frases de reacción skate aleatorias durante la votación ("*What the hell is he trying?*", "*Shit look at those shoulders*", etc.).
-  - Sistema de retos y votos (*Rebatir Voto*).
+  - Sistema de retos y votos (*Challenge Vote*).
   - **↩️ Navegación Infalible**: Barra superior dedicada para retornar al alijo o menú principal en cualquier momento.
 
 - **📱 Maquetación Fluida & Modo Tablet / Horizontal (Landscape)**:
@@ -85,8 +85,8 @@ El juego viene precargado por defecto con **cintas de demostración iniciales** 
 
 Cualquier usuario puede colaborar para expandir la biblioteca:
 1. Crea o cataloga una nueva cinta o ronda en la app.
-2. Entra en **Footy Stash** -> haz clic en los 3 puntos de la cinta -> **`🔗 COMPARTIR CLIP`** (o en **`EXPORTAR`** para enviar todo el alijo).
-3. Envía ese texto a cualquier compañero para que lo agregue en su app mediante **`IMPORTAR`**, o compártelo para integrarlo en la lista global oficial.
+2. Entra en **Footy Stash** -> haz clic en los 3 puntos de la cinta -> **`🔗 SHARE CLIP`** (o en **`EXPORT`** para enviar todo el alijo).
+3. Envía ese texto a cualquier compañero para que lo agregue en su app mediante **`IMPORT`**, o compártelo para integrarlo en la lista global oficial.
 
 ---
 

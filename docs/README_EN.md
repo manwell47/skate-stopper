@@ -60,7 +60,7 @@ It lets you import YouTube skate parts or full lines, pinpoint the exact pop mom
   - Local multi-player pass-and-play crew battles or solo run.
   - Slow-motion replay (**0.5X** and **0.25X**) with authentic CRT static.
   - Random skate memes & reactions (*"What the hell is he trying?"*, *"Shit look at those shoulders"*).
-  - **Challenge Vote (Rebatir Voto)**: Dispute system for close calls or trick name arguments.
+  - **Challenge Vote**: Dispute system for close calls or trick name arguments.
 
 - **📱 Responsive & Tablet / Landscape Mode**:
   - **Mobile Fit**: Adaptive layout ensuring everything is visible on mobile viewports.

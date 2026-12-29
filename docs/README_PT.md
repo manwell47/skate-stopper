@@ -59,7 +59,7 @@ Ele permite importar partes de vídeo do YouTube, pausar quadro a quadro no mome
   - Disputas multiplayer locais ou modo individual.
   - Replay em câmera lenta (**0.5X** e **0.25X**) com estática de TV CRT.
   - Memes e frases clássicas do skate durante a votação.
-  - Sistema de disputa de votos (*Rebatir Voto*) para lances duvidosos.
+  - Sistema de disputa de votos (*Challenge Vote*) para lances duvidosos.
 
 - **📱 Design Fluido e Modo Tablet / Horizontal**:
   - Modo em **2 colunas paralelas** em telas horizontais para jogar em grupo com tablet ou celular apoiado.

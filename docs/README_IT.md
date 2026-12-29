@@ -49,7 +49,7 @@ Importa video da YouTube, ferma l'immagine fotogramma per fotogramma prima del p
 - **🎮 Modalità di Gioco & Giuria**:
   - Partite multigiocatore locali o sfida in solitaria.
   - Replay al rallentatore (**0.5X** e **0.25X**) con effetto TV CRT.
-  - Sistema di contestazione voto (*Rebatir Voto*).
+  - Sistema di contestazione voto (*Challenge Vote*).
 
 - **📱 Modalità Tablet / Orizzontale**:
   - Layout a 2 colonne affiancate per giocare comodamente in gruppo con tablet o smartphone appoggiato.

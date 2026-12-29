@@ -711,7 +711,7 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
 
             <div className="flex flex-col">
               <button onClick={() => setTimeFor("pauseTime")} className="w-full bg-black/90 border-2 border-white p-3 text-center border-2 border-red-600 rounded-none">
-                <span className="block text-[10px] text-white bg-red-600 px-1 uppercase tracking-widest font-sans font-bold mb-1 inline-block">Momento de Pop (Pausa)</span>
+                <span className="block text-[10px] text-white bg-red-600 px-1 uppercase tracking-widest font-sans font-bold mb-1 inline-block">Pop Moment (Pause)</span>
                 <span className="block text-3xl font-display text-white drop-">{editingTrick.pauseTime?.toFixed(2) || "0.00"}s</span>
               </button>
               <FrameAdjuster field="pauseTime" />
@@ -974,14 +974,14 @@ export default function MobileEditor({ lineData, onFinish, onVideoPlay, onVideoP
                     className="w-4 h-4 accent-red-600"
                   />
                   <label htmlFor="forceManualEntry" className="text-[10px] font-sans font-bold text-white cursor-pointer select-none">
-                    Modo Hardcore (forzar escritura manual)
+                    Hardcore Mode (force manual typing)
                   </label>
                 </div>
               </div>
 
               <div className="space-y-0.5 col-span-2 mt-1 mb-1">
                 <div className="flex justify-between items-end mb-1">
-                  <label className="zine-badge-red">Tricks falsos (opcional)</label>
+                  <label className="zine-badge-red">Fake tricks (optional)</label>
                   <button onClick={autoGenerateFalseTricks} className="zine-badge-yellow hover:scale-105 transition-transform cursor-pointer">
                     ⚡ Generate Fakes
                   </button>

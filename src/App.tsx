@@ -70,10 +70,10 @@ const DEFAULT_LINES: LineData[] = [
   },
   {
     "videoId": "fJhqj5fo35Y",
-    "skater": "yuto puto horigome",
+    "skater": "Yuto Horigome",
     "videoPart": "New Balance Numeric | Southerly",
     "lineName": "3 piece",
-    "title": "yuto puto horigome - New Balance Numeric | Southerly - 3 piece",
+    "title": "Yuto Horigome - New Balance Numeric | Southerly - 3 piece",
     "videoType": "Ronda",
     "trickCount": 3,
     "clipStartTime": 46.71387408964538,

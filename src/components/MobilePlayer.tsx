@@ -428,7 +428,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
 
   const handleConfirmAlias = (e: React.FormEvent) => {
     e.preventDefault();
-    const validNames = playerNames.slice(0, numPlayers).map((n, i) => n.trim() || `Homie ${i + 1}`);
+    const validNames = Array.from({ length: numPlayers }, (_, i) => playerNames[i]?.trim() || `Homie ${i + 1}`);
     localStorage.setItem("skate_stopper_alias", validNames[0]);
     setPlayers(validNames.map(name => ({ name, score: 0 })));
     setAliasConfirmed(true);
@@ -793,7 +793,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                       type="text"
                       value={textGuess}
                       onChange={(e) => setTextGuess(e.target.value)}
-                      placeholder="Escribe el truco..."
+                      placeholder="Type the trick..."
                       className="zine-input text-[4.1cqw] sm:text-[4.2cqw] font-marker text-center py-[1.8cqw] rotate-[-1deg] shadow-[0.9cqw_0.9cqw_2.3cqw_rgba(0,0,0,0.6)] w-full text-black bg-zinc-100 border-none"
                     />
                     <button
@@ -802,7 +802,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                       className="w-full sticker-button bg-black p-[0.9cqw] torn-edge group disabled:opacity-50 rotate-[1deg] hover:rotate-0 transition-transform shadow-[0.9cqw_0.9cqw_2.3cqw_rgba(0,0,0,0.6)]"
                     >
                       <div className="bg-red-600 text-white font-rock text-[4.1cqw] sm:text-[4.2cqw] py-[1.8cqw] tracking-widest group-hover:bg-red-500 transition-colors uppercase text-center border-[0.2cqw] border-dashed border-white/50">
-                        COMPROBAR
+                        CHECK
                       </div>
                     </button>
                   </div>
@@ -891,11 +891,11 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                       <span className="font-display text-base text-white tracking-widest uppercase truncate max-w-[130px]">{p.name}</span>
                       {!isCorrect && !hasChallenged && players.length > 1 && (
                         <button onClick={() => handleChallenge(i)} className="text-[10px] font-sans text-red-400 font-bold uppercase underline text-left hover:text-red-300">
-                          REBATIR VOTO
+                          CHALLENGE VOTE
                         </button>
                       )}
                       {hasChallenged && (
-                        <span className="text-[10px] font-sans text-yellow-400 font-bold uppercase">EN DISPUTA ⚖️</span>
+                        <span className="text-[10px] font-sans text-yellow-400 font-bold uppercase">DISPUTED ⚖️</span>
                       )}
                     </div>
                     <div className="flex flex-col items-end">
@@ -936,7 +936,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                 className="w-full sticker-button p-1 bg-white torn-edge group"
               >
                 <div className="bg-black text-white font-display text-xl py-2 flex items-center justify-center gap-2 group-hover:bg-red-600 transition-colors uppercase">
-                  {currentMarkerIndex === lineData.markers.length - 1 ? "VER RESULTADOS" : <><Play className="w-5 h-5 fill-white" /> NEXT TRICK</>}
+                  {currentMarkerIndex === lineData.markers.length - 1 ? "SEE RESULTS" : <><Play className="w-5 h-5 fill-white" /> NEXT TRICK</>}
                 </div>
               </button>
             </div>
@@ -944,7 +944,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
         ) : gameState === "jury" ? (
           <div className="flex-1 flex flex-col p-2 space-y-4 overflow-y-auto">
             <div className="text-center mb-2">
-              <h3 className="text-3xl font-display text-white glitch-text tracking-widest" data-text="EL JURADO">EL JURADO</h3>
+              <h3 className="text-3xl font-display text-white glitch-text tracking-widest" data-text="THE JURY">THE JURY</h3>
               <p className="text-sm font-sans text-white/70 mt-1 uppercase">Dispute Resolution</p>
             </div>
             <div className="space-y-4 flex-1">
@@ -956,11 +956,11 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm font-sans mb-3">
                     <div>
-                      <div className="text-white/50 text-xs uppercase">Dijo:</div>
+                      <div className="text-white/50 text-xs uppercase">Said:</div>
                       <div className="text-white font-bold">{c.guessedTrick}</div>
                     </div>
                     <div>
-                      <div className="text-white/50 text-xs uppercase">Era:</div>
+                      <div className="text-white/50 text-xs uppercase">It was:</div>
                       <div className="text-white font-bold">{c.correctTrick}</div>
                     </div>
                   </div>
@@ -968,15 +968,15 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                   {c.status === "pending" ? (
                     <div className="flex gap-2">
                       <button onClick={() => resolveChallenge(i, true)} className="flex-1 bg-green-600 hover:bg-green-500 text-white font-display text-lg py-2 transition-colors uppercase">
-                        DAR POR BUENO
+                        ACCEPT
                       </button>
                       <button onClick={() => resolveChallenge(i, false)} className="flex-1 bg-red-600 hover:bg-red-500 text-white font-display text-lg py-2 transition-colors uppercase">
-                        RECHAZAR
+                        REJECT
                       </button>
                     </div>
                   ) : (
                     <div className={`text-center font-display text-2xl uppercase tracking-widest ${c.status === 'accepted' ? 'text-green-400' : 'text-red-500'}`}>
-                      {c.status === 'accepted' ? 'ACEPTADO (+100 PTS)' : 'RECHAZADO'}
+                      {c.status === 'accepted' ? 'ACCEPTED (+100 PTS)' : 'REJECTED'}
                     </div>
                   )}
                 </div>
@@ -989,7 +989,7 @@ export default function MobilePlayer({ lineData, onBack }: Props) {
                 className="w-full sticker-button px-4 py-4 mt-4 bg-white torn-edge group"
               >
                 <div className="bg-black text-white font-display text-3xl px-4 py-2 flex items-center justify-center gap-2 group-hover:bg-red-600 transition-colors uppercase">
-                  VER RESULTADOS
+                  SEE RESULTS
                 </div>
               </button>
             )}

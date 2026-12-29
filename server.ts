@@ -33,7 +33,7 @@ const curatedClips = [
     nombres_alternativos_validos: ["backside tailslide", "bs tail", "back tail"],
     opciones_falsas: ["FS Tailslide", "BS Smith", "BS Lipslide"],
     es_controvertido: false,
-    analisis_biomecanico: "Acercándose al ledge, prepara el pop. Fíjate cómo va de BS.",
+    analisis_biomecanico: "Rolling up to the ledge, setting up the pop. Watch how he goes in BS.",
     startTime: 69.5,
     pauseTime: 70.3,
     endTime: 72.0
@@ -48,7 +48,7 @@ const curatedClips = [
     nombres_alternativos_validos: ["bs noseblunt", "backside noseblunt"],
     opciones_falsas: ["FS Noseblunt", "BS Noseslide", "BS Crooked"],
     es_controvertido: false,
-    analisis_biomecanico: "Aterriza y se prepara para el siguiente obstáculo. Gira los hombros.",
+    analisis_biomecanico: "Lands and sets up for the next obstacle. Turns the shoulders.",
     startTime: 72.0,
     pauseTime: 75.0,
     endTime: 77.0
@@ -63,7 +63,7 @@ const curatedClips = [
     nombres_alternativos_validos: ["nollie backside heelflip", "nollie bs heel", "nollie backside heel"],
     opciones_falsas: ["Nollie FS Heelflip", "Nollie BS Flip", "Fakie BS Heelflip"],
     es_controvertido: false,
-    analisis_biomecanico: "Pica de nollie y raspa de talón. Puro control.",
+    analisis_biomecanico: "Pops off the nose and flicks with the heel. Pure control.",
     startTime: 77.0,
     pauseTime: 81.0,
     endTime: 85.0
@@ -80,7 +80,7 @@ app.post("/api/referee/evaluate", async (req, res) => {
   const { userAnswer, correctTrick, alternatives } = req.body;
 
   if (!userAnswer) {
-    return res.status(400).json({ error: "Falta la respuesta del usuario" });
+    return res.status(400).json({ error: "Missing the user's answer" });
   }
 
   try {
@@ -123,7 +123,7 @@ Return a JSON strictly with the following structure:
     const result = JSON.parse(response.text?.trim() || "{}");
     res.json(result);
   } catch (error) {
-    console.error("Error en la evaluación del OG:", error);
+    console.error("OG evaluation failed:", error);
     // Simple local fallback in case of API failure
     const normalizedUser = userAnswer.toLowerCase().trim().replace(/[^a-z0-9\s]/g, "");
     const correctNormalized = correctTrick.toLowerCase().trim().replace(/[^a-z0-9\s]/g, "");
@@ -188,7 +188,7 @@ Return a JSON with the exact structure of a TrickAnalysis:
             opciones_falsas: {
               type: Type.ARRAY,
               items: { type: Type.STRING },
-              description: "Deben ser exactamente 3 opciones de trucos plausibles."
+              description: "Must be exactly 3 plausible trick options."
             },
             es_controvertido: { type: Type.BOOLEAN },
             explicacion_controversia: { type: Type.STRING },
@@ -226,8 +226,8 @@ Return a JSON with the exact structure of a TrickAnalysis:
 
     res.json(result);
   } catch (error) {
-    console.error("Error al analizar clip de comunidad:", error);
-    res.status(500).json({ error: "Error de análisis biomecánico del Árbitro Técnico con el clip de comunidad." });
+    console.error("Community clip analysis failed:", error);
+    res.status(500).json({ error: "The Technical Referee couldn't analyze the community clip." });
   }
 });
 

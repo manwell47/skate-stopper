@@ -54,7 +54,7 @@ Importez des vidéos YouTube, calez l'arrêt sur image au millième de seconde a
 - **🎮 Mode de Jeu & Jury** :
   - Multijoueur local en groupe ou mode solo.
   - Ralentis (**0.5X** et **0.25X**) avec effet cathodique CRT.
-  - Système de contestation (*Rebatir Voto*) pour régler les litiges entre skateurs.
+  - Système de contestation (*Challenge Vote*) pour régler les litiges entre skateurs.
 
 - **📱 Interface Fluide & Mode Tablette / Paysage** :
   - Affichage en **2 colonnes parallèles** sur écran horizontal pour jouer facilement en bande.

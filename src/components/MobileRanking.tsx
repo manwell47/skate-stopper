@@ -14,7 +14,7 @@ export default function MobileRanking({ onBack }: Props) {
   }, []);
 
   const handleClear = () => {
-    if (window.confirm("¿Seguro que quieres limpiar a los Local Heroes?")) {
+    if (window.confirm("Are you sure you want to clear the Local Heroes?")) {
       localStorage.removeItem(GLOBAL_RANKING_KEY);
       setRanking([]);
     }

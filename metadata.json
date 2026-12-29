@@ -1,6 +1,6 @@
 {
   "name": "Skate Stopper",
-  "description": "Aplicación gamificada de trivia sobre skateboarding con análisis biomecánico de trucos y Árbitro Técnico impulsado por IA.",
+  "description": "Gamified skateboarding trivia app with biomechanical trick analysis and an AI-powered Technical Referee.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

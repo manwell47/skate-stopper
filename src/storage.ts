@@ -26,6 +26,9 @@ const isObject = (value: unknown): value is Record<string, unknown> => typeof va
 const isNumber = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 const toText = (value: unknown) => (typeof value === "string" ? value : "");
 
+// A starter clip shipped with this name, so existing stashes and shared codes still carry it
+const fixName = (text: string) => text.replace("yuto puto horigome", "Yuto Horigome");
+
 const readJson = (key: string): unknown => {
   try {
     return JSON.parse(localStorage.getItem(key) ?? "null");
@@ -59,7 +62,7 @@ const cleanLine = (raw: unknown): LineData | null => {
   const markers = raw.markers.map(cleanMarker).filter(m => m !== null);
   if (markers.length === 0) return null;
 
-  const skater = toText(raw.skater) || "UNKNOWN";
+  const skater = fixName(toText(raw.skater)) || "UNKNOWN";
   const videoPart = toText(raw.videoPart);
   const lineName = toText(raw.lineName);
   return {
@@ -67,7 +70,7 @@ const cleanLine = (raw: unknown): LineData | null => {
     skater,
     videoPart,
     lineName,
-    title: toText(raw.title) || [skater, videoPart, lineName].filter(Boolean).join(" - "),
+    title: fixName(toText(raw.title)) || [skater, videoPart, lineName].filter(Boolean).join(" - "),
     videoType: raw.videoType === "Single" || raw.videoType === "Ronda" ? raw.videoType : markers.length > 1 ? "Ronda" : "Single",
     trickCount: Math.max(isNumber(raw.trickCount) ? raw.trickCount : 0, markers.length),
     clipStartTime: isNumber(raw.clipStartTime) ? raw.clipStartTime : 0,

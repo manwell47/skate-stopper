@@ -49,7 +49,7 @@ YouTube-ko skate bideoak edo txandak inportatu, bideoa fotogramaz fotograma geld
 - **🎮 Joko eta Epaile Modua**:
   - Taldeko tokiko jokalari anitzeko modua edo banakako erronka.
   - Erreprodukzio motela (**0.5X** eta **0.25X**) CRT telebista efektuarekin.
-  - Bozketa eztabaidatzeko sistema (*Rebatir Voto*) lagunarteko eztabaidak ebazteko.
+  - Bozketa eztabaidatzeko sistema (*Challenge Vote*) lagunarteko eztabaidak ebazteko.
 
 - **📱 Diseinu Moldagarria eta Tablet / Modu Horizontala**:
   - 2 zutabeko bista horizontala taldean erraz jokatzeko.

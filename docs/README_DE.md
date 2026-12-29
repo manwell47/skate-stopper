@@ -49,7 +49,7 @@ Lade YouTube-Skate-Parts oder komplette Lines, bestimme Frame für Frame den exa
 - **🎮 Spiel- & Jury-Modus**:
   - Lokaler Multiplayer für die Crew oder Einzelspieler-Modus.
   - Zeitlupen-Replay (**0.5X** und **0.25X**) mit authentischem CRT-TV-Rauschen.
-  - Schlichtungssystem (*Rebatir Voto*) für knappe Entscheidungen.
+  - Schlichtungssystem (*Challenge Vote*) für knappe Entscheidungen.
 
 - **📱 Tablet- & Querformat-Modus**:
   - Optimiertes 2-Spalten-Layout (Video links, Tricks und Steuerung rechts) für gemeinsame Sessions.

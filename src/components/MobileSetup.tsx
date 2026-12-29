@@ -151,7 +151,7 @@ export default function MobileSetup({ initialData, onVideoPlay, onVideoPause, on
                 onChange={e => setVideoType(e.target.value as "Ronda" | "Single")} 
                 className="zine-select"
               >
-                <option value="Ronda">LINE (RONDA)</option>
+                <option value="Ronda">LINE</option>
                 <option value="Single">SINGLE TRICK</option>
               </select>
             </div>

@@ -86,6 +86,13 @@ test("a valid stash is loaded unchanged", () => {
   assert.equal(store.has(`${LINES}_backup`), false);
 });
 
+test("the old starter name is fixed in saved stashes", () => {
+  store.set(LINES, JSON.stringify([{ ...PJ, skater: "yuto puto horigome", title: "yuto puto horigome - Southerly - 3 piece" }]));
+  const [saved] = loadLines([]);
+  assert.equal(saved.skater, "Yuto Horigome");
+  assert.equal(saved.title, "Yuto Horigome - Southerly - 3 piece");
+});
+
 test("import keeps playable clips only", () => {
   const { lines, skipped } = parseImportedLines([PJ, PJ, { videoId: "hola", markers: PJ.markers }, { videoId: "ccccccccccc", markers: [] }]);
   assert.equal(skipped, 2);
